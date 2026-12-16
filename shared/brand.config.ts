@@ -225,7 +225,7 @@ export const brand = {
   /** Default CV shipped with the site (the owner can upload a new one in /admin). */
   cv: {
     defaultUrl: "/cv/sudhakar-sajja-resume.pdf",
-    defaultFileName: "Sudhakar-Sajja-Resume.pdf",
+    defaultFileName: "Sudhakararao_Sajja_Resume.pdf",
     pages: 2,
   },
 

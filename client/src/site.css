@@ -943,12 +943,11 @@
   color: var(--brand-ink);
   line-height: 1;
 }
-.wordmark-lockup .dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--brand-cyan);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-cyan) 16%, transparent);
+.wordmark-lockup .brand-mark {
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+  border-radius: 0.25em;
 }
 .wordmark-lockup .caret {
   display: inline-block;
@@ -1014,10 +1013,6 @@
   .wordmark-lockup {
     font-size: 16.5px;
     gap: 7px;
-  }
-  .wordmark-lockup .dot {
-    width: 7px;
-    height: 7px;
   }
   .site-nav .nav-pill {
     padding: 0 14px;

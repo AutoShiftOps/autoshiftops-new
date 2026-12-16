@@ -1,5 +1,5 @@
 import { brand, type StatusKey } from "@shared/brand.config";
-import { useState, type SVGProps } from "react";
+import type { SVGProps } from "react";
 import { Link } from "wouter";
 import { useSectionNav } from "@/lib/hooks";
 import { assetUrl, homeSectionUrl } from "@/lib/paths";
@@ -85,7 +85,7 @@ export function Wordmark({ className = "wordmark" }: { className?: string }) {
   if (brand.logo.wordmark) return <img src={assetUrl(brand.logo.wordmark)} alt={brand.name} className={className} />;
   return (
     <span className={`wordmark-lockup ${className}`.trim()} aria-label="AutoShiftOps">
-      <i className="dot" aria-hidden="true" />
+      <img src={assetUrl(brand.logo.mark)} alt="" className="brand-mark" />
       <span>autoshiftops</span>
       <i className="caret" aria-hidden="true" />
     </span>
@@ -164,24 +164,14 @@ export function DownloadCvButton({
   className?: string;
   label?: string;
 }) {
-  const [done, setDone] = useState(false);
   return (
     <a
       href={url}
       download={fileName}
-      target="_blank"
-      rel="noopener"
-      className={`btn btn-amber ${done ? "is-done" : ""} ${className}`.trim()}
-      onClick={() => setDone(true)}
+      className={`btn btn-amber ${className}`.trim()}
     >
-      {done ? (
-        <>Downloaded ✓</>
-      ) : (
-        <>
-          <DownloadIcon />
-          {label}
-        </>
-      )}
+      <DownloadIcon />
+      {label}
     </a>
   );
 }
