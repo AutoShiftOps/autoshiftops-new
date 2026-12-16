@@ -217,9 +217,21 @@ export const brand = {
   },
 
   seo: {
-    title: "Sajja — Application Architect · AI-Powered DevOps",
+    title: "Sudhakar Sajja | Application Architect & AI-Powered DevOps",
     description:
-      "Sudhakar Sajja builds DevOps and AI-powered developer tools — QueryTuner, SPXray, firstsignal and more. Projects, 60+ DevOps articles, a downloadable CV and a 15-minute chat.",
+      "Sudhakar Sajja is a Mississauga-based Application Architect building AI-powered DevOps and cloud automation tools, with 13+ years of experience.",
+    siteName: "AutoShiftOps",
+    canonicalUrl: "https://autoshiftops.com/",
+    ogImage: "https://autoshiftops.com/brand/mark-512.png",
+    keywords: [
+      "Sudhakar Sajja",
+      "Application Architect",
+      "AI-powered DevOps",
+      "cloud automation",
+      "DevOps tools",
+      "AWS",
+      "Google Cloud Platform",
+    ],
   },
 
   /** Default CV shipped with the site (the owner can upload a new one in /admin). */

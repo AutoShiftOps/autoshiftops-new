@@ -180,7 +180,11 @@ function vitePluginBrandHtml(): Plugin {
       return html
         .replace(/%BRAND_TITLE%/g, esc(brand.seo.title))
         .replace(/%BRAND_DESCRIPTION%/g, esc(brand.seo.description))
-        .replace(/%BRAND_NAME%/g, esc(brand.name))
+        .replace(/%BRAND_KEYWORDS%/g, esc(brand.seo.keywords.join(", ")))
+        .replace(/%BRAND_CANONICAL_URL%/g, esc(brand.seo.canonicalUrl))
+        .replace(/%BRAND_SITE_NAME%/g, esc(brand.seo.siteName))
+        .replace(/%BRAND_OG_IMAGE%/g, esc(brand.seo.ogImage))
+        .replace(/%BRAND_OG_LOCALE%/g, esc(brand.locale.replace("-", "_")))
         .replace(/%BRAND_FONTS%/g, esc(brand.fonts.googleFontsHref))
         .replace(/%BRAND_MARK%/g, esc(asset(brand.logo.mark)))
         .replace(/%BRAND_MARK_PNG%/g, esc(asset(brand.logo.markPng)))
