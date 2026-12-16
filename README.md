@@ -32,3 +32,5 @@ pnpm build:static     # build static frontend into dist/public
 ## Content notes
 
 Branding, links, credentials and writing live in `shared/brand.config.ts`; project descriptions and repository links are in `server/seed.ts`; images and the CV live in `client/public/`. To update the deployed content, edit source and push to `main`; the Actions workflow rebuilds the site. See `CUSTOMIZE.md` for details.
+
+The custom domain is configured in the repository's **Settings → Pages**. Keep `client/public/CNAME` in place: it signals the workflow to build asset and route URLs from the domain root rather than the repository subpath.
