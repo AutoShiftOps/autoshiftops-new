@@ -1,22 +1,21 @@
 /**
  * brand.config.ts — every brand- and business-specific value for this site.
  *
- * Change things here first. Components read from this file; nothing below is typed
- * inside a component. Projects, the open-to-work status, the CV file and call requests
- * live in the database: their sample rows are in `server/seed.ts` and are edited
- * from the owner dashboard at /admin.
+ * Source: https://autoshiftops.com (Sudhakar Sajja). Projects, the status line, the CV
+ * file and call requests live in the database: their content is in `server/seed.ts` and is
+ * edited from the owner dashboard at /admin. Everything else here is fixed text.
  */
 
 export const brand = {
   /** Person / brand name shown in the nav, titles and the CV card. */
-  name: "Priya Nair",
-  shortName: "Priya",
+  name: "Sudhakar Sajja",
+  shortName: "Sajja",
   /** Initials used where space is tight (admin header, favicon fallback). */
-  initials: "PN",
+  initials: "SS",
 
   logo: {
-    /** Wordmark used in the nav. Set to null to render `name` as text instead. */
-    wordmark: "/brand/logo.svg" as string | null,
+    /** Wordmark used in the nav. null renders the name as a mono text wordmark with a signal dot. */
+    wordmark: null as string | null,
     /** Square mark (favicon, admin, small places). */
     mark: "/brand/mark.svg",
     /** PNG versions of the mark for browsers that need bitmap icons. */
@@ -25,68 +24,153 @@ export const brand = {
     appleTouchIcon: "/brand/apple-touch-icon.png",
   },
 
-  /** Portrait used in the hero (transparent PNG/WebP cut-out works best). */
+  /** Portrait used in the hero (framed like a terminal window). */
   portrait: {
-    src: "/images/priya-portrait.webp",
-    alt: "Priya Nair holding a laptop, headphones around her neck",
+    src: "/images/sajja-portrait.webp",
+    alt: "Sudhakar Sajja in a mauve blazer, smiling",
   },
 
   /** Hero headline. `accent` is the word(s) painted in the accent color. */
   hero: {
-    lineOne: { before: "I build ", accent: "fast,", after: "" },
-    lineTwo: "reliable web apps.",
+    lineOne: { before: "I build ", accent: "DevOps tools", after: "" },
+    lineTwo: "that watch production.",
   },
-  tagline: "Full-stack engineer who makes web apps fast.",
-  role: "Senior full-stack engineer",
-  city: "Toronto, Canada",
+  tagline: "Application Architect who turns operational pain into shipping products.",
+  role: "Application Architect · AI-Powered DevOps",
+  city: "Mississauga, Canada",
 
-  /** Labels for the three open-to-work states the owner can pick in /admin. */
+  /** Labels for the three availability states the owner can pick in /admin. */
   statusLabels: {
-    open: "Open to work",
-    freelance: "Open to freelance",
-    closed: "Not looking",
+    open: "Open to collaborations",
+    freelance: "Open to consulting",
+    closed: "Not available now",
   },
 
   about: {
-    heading: "Seven years of making slow things fast.",
+    heading: "Thirteen years of keeping production running.",
     paragraphs: [
-      "I'm a full-stack engineer who cares about the first second a person spends in your app. I've rebuilt checkouts, search and dashboards for retail, travel and finance teams, and I measure every change before and after it ships.",
-      "Most comfortable in React, Node and Postgres. Happy to own a feature from the database to the last pixel, and to set up the performance budgets that keep it fast.",
+      "I'm Sudhakar Sajja, an Application Architect at TechMahindra with 13+ years across DevOps, cloud infrastructure (AWS, GCP, Azure) and — more recently — AI-powered operations tooling.",
+      "Most of that time has been spent on the operational side of software: CI/CD pipelines, incident response, observability and the unglamorous work of keeping production systems running. QueryTuner and the other tools on this site come directly out of that — problems I hit repeatedly at work, built into something reusable.",
     ],
   },
 
   /** Skills shown as tags, grouped. `tone` picks the code-highlight color. */
   skills: [
-    { group: "Front end", tone: "cyan", items: ["React", "TypeScript", "Next.js", "React Native", "CSS"] },
-    { group: "Back end", tone: "amber", items: ["Node", "Postgres", "Redis", "GraphQL", "tRPC"] },
-    { group: "Speed & tooling", tone: "magenta", items: ["Web Vitals", "Lighthouse CI", "Turborepo", "Docker", "GitHub Actions"] },
+    { group: "Cloud", tone: "cyan", items: ["AWS", "GCP", "Azure"] },
+    { group: "Platform", tone: "amber", items: ["Kubernetes", "Terraform", "Docker", "CI/CD"] },
+    { group: "Code & AI", tone: "magenta", items: ["Python", "SQL", "LLMs & GenAI", "Observability"] },
   ] as const,
 
-  /** Work history shown next to the CV card (also printed on the sample CV). */
+  /** Work history shown next to the CV card. */
   experience: [
-    { years: "2024 — now", title: "Senior full-stack engineer", org: "Marlow & Pine" },
-    { years: "2021 — 2024", title: "Full-stack engineer", org: "Fernway" },
-    { years: "2019 — 2021", title: "Front-end developer", org: "Tallyhouse" },
+    { years: "Now", title: "Application Architect", org: "TechMahindra" },
+    { years: "2026", title: "MBA, Digital Transformation (final semester)", org: "BITS Pilani" },
+    { years: "Ongoing", title: "Creator & maintainer", org: "QueryTuner and the AutoShiftOps tools" },
   ],
+
+  /** Credentials with verified badge links. */
+  credentials: [
+    {
+      name: "Professional Cloud Architect",
+      issuer: "Google Cloud",
+      image: "/certs/gcp-professional-cloud-architect.png",
+      url: "https://www.credly.com/badges/f756784c-e756-44c1-85ce-c423f07a27b3",
+    },
+    {
+      name: "Professional ML Engineer",
+      issuer: "Google Cloud",
+      image: "/certs/gcp-professional-ml-engineer.png",
+      url: "https://www.credly.com/badges/49cc5a2f-7c2b-4706-b8fe-c5a2614c9f97/public_url",
+    },
+    {
+      name: "Solutions Architect – Associate",
+      issuer: "AWS",
+      image: "/certs/aws-solutions-architect-associate.png",
+      url: "https://cp.certmetrics.com/amazon/en/public/verify/credential/cf91a180c36147f99bfd056919e572ac",
+    },
+    {
+      name: "Associate Cloud Engineer",
+      issuer: "Google Cloud",
+      image: "/certs/gcp-associate-cloud-engineer.png",
+      url: "https://www.credly.com/badges/b28162fe-b141-45c6-a54f-1ee2db7d7a01",
+    },
+    {
+      name: "Generative AI Leader",
+      issuer: "Google Cloud",
+      image: "/certs/gcp-generative-ai-leader.png",
+      url: "https://www.credly.com/badges/151124da-1473-435f-97cf-29e686fa5dc7",
+    },
+  ],
+
+  /** Latest articles, newest first. All posts: https://autoshiftops.com/blog/ */
+  writing: {
+    allUrl: "https://autoshiftops.com/blog/",
+    allLabel: "60+ posts on autoshiftops.com/blog",
+    posts: [
+      {
+        title: "CPU-Only LLM Inference Explained: Quantization, GGUF, and llama.cpp",
+        href: "https://autoshiftops.com/blog/2025/12/28/cpu-only-llm-inference-explained/",
+        date: "2025-12-28",
+        minutes: 3,
+        tag: "AI",
+      },
+      {
+        title: "Best Practices for Developing AI Agents",
+        href: "https://autoshiftops.com/blog/2025/12/27/best-practices-for-developing-ai-agents/",
+        date: "2025-12-27",
+        minutes: 9,
+        tag: "AI",
+      },
+      {
+        title: "New Relic to ServiceNow Incident Automation (Lab Guide)",
+        href: "https://autoshiftops.com/blog/2025/12/22/new-relic-to-service-now-incident-automation/",
+        date: "2025-12-22",
+        minutes: 5,
+        tag: "Incident Response",
+      },
+      {
+        title: "Building an AI Incident Copilot: Automating the First 15 Minutes of a Production Incident",
+        href: "https://autoshiftops.com/blog/2025/11/29/ai-incident-copilot/",
+        date: "2025-11-29",
+        minutes: 1,
+        tag: "Incident Response",
+      },
+      {
+        title: "Building an AI-Powered Stock Trading Bot in Python",
+        href: "https://autoshiftops.com/blog/2025/11/20/Building-ai-agents-using-python-for-stocktrade/",
+        date: "2025-11-20",
+        minutes: 2,
+        tag: "AI",
+      },
+      {
+        title: "Designing an Alert Decision Layer (with a Working CLI in Python)",
+        href: "https://autoshiftops.com/blog/2025/07/26/alert-decision-layer-cli-python/",
+        date: "2025-07-26",
+        minutes: 6,
+        tag: "SRE",
+      },
+    ],
+  },
 
   /** Project types used by the filter chips. Projects in the database use these ids. */
   projectTypes: [
-    { id: "web", label: "Web apps" },
-    { id: "mobile", label: "Mobile" },
-    { id: "platform", label: "Platform" },
+    { id: "live", label: "Live products" },
+    { id: "open", label: "Open source" },
+    { id: "lab", label: "In the lab" },
   ],
 
   contact: {
-    email: "priya.nair@example.com",
-    /** Display format and dialable format of a fictional 555 number. */
-    phoneDisplay: "+1 (416) 555-0142",
-    phoneDial: "+14165550142",
-    /** WhatsApp number in international format without + or spaces. */
-    whatsapp: "14165550142",
-    linkedin: "https://www.linkedin.com/in/priya-nair-example",
-    github: "https://github.com/priya-nair-example",
-    /** Default video-call link the owner can paste when confirming a call. */
-    meetingLink: "https://meet.example.com/priya-nair",
+    email: "sajja.sudhakararao@gmail.com",
+    linkedin: "https://www.linkedin.com/in/sajjasudhakararao",
+    github: "https://github.com/AutoShiftOps",
+    youtube: "https://youtube.com/@sajjasudhakararao",
+    devto: "https://dev.to/sajjasudhakararao",
+    medium: "https://medium.com/@sajjasudhakarrao",
+    dzone: "https://dzone.com/users/5524033/sajjasudhakararao.html",
+    patreon: "https://www.patreon.com/cw/Autoshiftops",
+    substack: "https://sajjas.substack.com/",
+    /** Default video-call link the owner can paste when confirming a call (none on file yet). */
+    meetingLink: "",
   },
 
   /** 15-minute call booking. Times are in `timeZone`; visitors see them in their own zone. */
@@ -105,44 +189,47 @@ export const brand = {
   currency: "CAD",
 
   social: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/priya-nair-example" },
-    { label: "GitHub", href: "https://github.com/priya-nair-example" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/sajjasudhakararao" },
+    { label: "GitHub", href: "https://github.com/AutoShiftOps" },
+    { label: "YouTube", href: "https://youtube.com/@sajjasudhakararao" },
   ],
 
-  /** Theme colors become CSS variables (written into the page by the brand-html plugin in vite.config.ts). */
+  /** Theme colors become CSS variables (written into the page by the brand-html plugin in vite.config.ts).
+   *  AutoShiftOps ink-and-signal palette: deep ink background, signal green for "good / live", blue for actions. */
   theme: {
-    bgFrom: "#0C3B2E",
-    bgMid: "#0E4C3B",
-    bgTo: "#0F5A43",
-    glass: "#0B2A22",
-    ink: "#EFFFF8",
-    inkMuted: "#A9D3C2",
-    cyan: "#35E0D0",
-    amber: "#FFB547",
-    magenta: "#FF4FA3",
+    bgFrom: "#0B0F14",
+    bgMid: "#0E141C",
+    bgTo: "#121922",
+    glass: "#0F1A24",
+    ink: "#E7EDF2",
+    inkMuted: "#8B9AA7",
+    cyan: "#4FD1A5",
+    amber: "#4F8DFD",
+    magenta: "#B392F0",
   },
   fonts: {
-    display: "Inter",
+    display: "Space Grotesk",
     body: "Inter",
-    mono: "DM Mono",
+    mono: "JetBrains Mono",
     /** Google Fonts stylesheet loaded in client/index.html. */
     googleFontsHref:
-      "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap",
+      "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
   },
 
   seo: {
-    title: "Priya Nair — Full-stack engineer in Toronto",
+    title: "Sajja — Application Architect · AI-Powered DevOps",
     description:
-      "Priya Nair builds fast, reliable web apps with React, Node and Postgres. See six projects with before-and-after results, download her one-page CV or book a 15-minute call.",
+      "Sudhakar Sajja builds DevOps and AI-powered developer tools — QueryTuner, SPXray, firstsignal and more. Projects, 60+ DevOps articles, a downloadable CV and a 15-minute chat.",
   },
 
-  /** Default CV shipped with the template (the owner can upload a new one in /admin). */
+  /** Default CV shipped with the site (the owner can upload a new one in /admin). */
   cv: {
-    defaultUrl: "/cv/priya-nair-cv.pdf",
-    defaultFileName: "Priya-Nair-CV.pdf",
+    defaultUrl: "/cv/sudhakar-sajja-resume.pdf",
+    defaultFileName: "Sudhakar-Sajja-Resume.pdf",
+    pages: 2,
   },
 
-  /** Where database-backed sample content lives. */
+  /** Where database-backed content lives. */
   seedFile: "server/seed.ts",
 } as const;
 

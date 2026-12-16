@@ -18,8 +18,8 @@ const STATUS_DOT: Record<string, string> = {
   requested: "var(--brand-amber)",
   proposed: "var(--brand-magenta)",
   confirmed: "var(--brand-cyan)",
-  declined: "#6e9c8b",
-  cancelled: "#6e9c8b",
+  declined: "var(--dot-off)",
+  cancelled: "var(--dot-off)",
 };
 
 type Mode = null | "confirm" | "propose" | "decline";
@@ -71,7 +71,7 @@ function CallCard({ call }: { call: AdminCall }) {
         </div>
       </div>
 
-      {call.note ? <p className="mt-4 rounded-xl bg-[rgba(4,30,22,0.5)] px-4 py-3 text-[1.05rem]">“{call.note}”</p> : null}
+      {call.note ? <p className="mt-4 rounded-xl bg-[var(--panel-2)] px-4 py-3 text-[1.05rem]">“{call.note}”</p> : null}
 
       <div className="mt-5 flex flex-wrap gap-2">
         <a href={`mailto:${call.email}`} className="btn btn-quiet min-w-0 max-w-full">

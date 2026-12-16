@@ -14,7 +14,7 @@ function ResultTile({ result, active, delay }: { result: Result; active: boolean
   const j = unitJoiner(result.unit);
   const change = improvement(result);
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-[rgba(174,240,211,0.16)] bg-[rgba(4,30,22,0.45)] p-5 md:p-6">
+    <div className="flex flex-col gap-4 rounded-2xl border border-[var(--border)] bg-[var(--panel-2)] p-5 md:p-6">
       <div className="mono text-[1.05rem]">{result.label}</div>
       <div className="mono flex items-baseline gap-2 text-[2.6rem] leading-none tracking-[-0.05em] text-[var(--brand-cyan)] md:text-[3.2rem]">
         <span className="tabular-nums">{active ? run.text : result.before}</span>
@@ -33,7 +33,7 @@ function ResultTile({ result, active, delay }: { result: Result; active: boolean
           was {result.before}
           {result.unit ? `${j}${result.unit}` : ""}
         </span>
-        {change ? <span className="mono text-[#83f0e4]">{change}</span> : null}
+        {change ? <span className="mono text-[var(--good)]">{change}</span> : null}
       </div>
     </div>
   );
@@ -82,10 +82,10 @@ export default function ProjectDetail() {
                 {p.client ? <span className="tag tone-magenta">{p.client}</span> : null}
               </div>
               <h1 className="display mt-6 max-w-[18ch] text-[40px] md:text-[64px] lg:text-[84px]">{p.title}</h1>
-              <p className="mt-6 max-w-[60ch] text-[1.2rem] leading-relaxed text-[#d6efe5] lg:text-[1.35rem]">{p.summary}</p>
+              <p className="mt-6 max-w-[60ch] text-[1.2rem] leading-relaxed text-[var(--ink-soft)] lg:text-[1.35rem]">{p.summary}</p>
             </header>
 
-            <section className="container-x mt-10 lg:mt-14" aria-label="Results">
+            {p.results.length ? <section className="container-x mt-10 lg:mt-14" aria-label="Results">
               <div ref={results.ref} className="glass p-4 md:p-6">
                 <div className={`grid gap-4 ${p.results.length >= 3 ? "md:grid-cols-3" : p.results.length === 2 ? "md:grid-cols-2" : ""}`}>
                   {p.results.map((r, i) => (
@@ -93,10 +93,10 @@ export default function ProjectDetail() {
                   ))}
                 </div>
               </div>
-            </section>
+            </section> : null}
 
             <div className="container-x mt-10 lg:mt-14">
-              <div className="overflow-hidden rounded-[24px] border border-[var(--edge)] bg-[#072a20] shadow-[0_29px_45px_rgba(3,44,31,0.3)]">
+              <div className="overflow-hidden rounded-[24px] border border-[var(--edge)] bg-[var(--panel)] shadow-[0_29px_45px_rgba(0,0,0,0.45)]">
                 <img src={p.coverImage} alt={`${p.title} screen`} className="block aspect-[16/10] w-full object-cover" />
               </div>
             </div>
@@ -139,7 +139,7 @@ export default function ProjectDetail() {
                 <article className="flex min-w-0 flex-col gap-14">
                   {p.background ? (
                     <section>
-                      <h2 className="text-[1.8rem] font-extrabold tracking-[-0.03em] md:text-[2.2rem]">Background</h2>
+                      <h2 className="text-[1.8rem] font-extrabold tracking-[-0.03em] md:text-[2.2rem]">Why it exists</h2>
                       <div className="prose-site mt-4 max-w-[66ch]">
                         <p>{p.background}</p>
                       </div>
@@ -155,7 +155,7 @@ export default function ProjectDetail() {
                   ) : null}
                   {p.changes.length ? (
                     <section>
-                      <h2 className="text-[1.8rem] font-extrabold tracking-[-0.03em] md:text-[2.2rem]">What changed</h2>
+                      <h2 className="text-[1.8rem] font-extrabold tracking-[-0.03em] md:text-[2.2rem]">What it does</h2>
                       <ol className="mt-6 flex flex-col gap-3">
                         {p.changes.map((c, i) => (
                           <li key={c} className="glass-soft flex items-start gap-4 px-5 py-4">
@@ -172,11 +172,11 @@ export default function ProjectDetail() {
                       <div className="mt-6 flex flex-col gap-10">
                         {p.process.map((step, i) => (
                           <figure key={`${step.image}-${i}`}>
-                            <div className="overflow-hidden rounded-[20px] border border-[rgba(174,240,211,0.2)] bg-[#072a20]">
+                            <div className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--panel)]">
                               <img src={step.image} alt={step.caption || `Process image ${i + 1}`} loading="lazy" className="block aspect-[16/10] w-full object-cover" />
                             </div>
                             {step.caption ? (
-                              <figcaption className="mt-4 flex gap-3 text-[1.05rem] text-[#d6efe5]">
+                              <figcaption className="mt-4 flex gap-3 text-[1.05rem] text-[var(--ink-soft)]">
                                 <span className="mono text-[var(--brand-cyan)]">{String(i + 1).padStart(2, "0")}</span>
                                 {step.caption}
                               </figcaption>
@@ -192,7 +192,7 @@ export default function ProjectDetail() {
 
             <section className="container-x pb-16" aria-label="Next steps">
               <div className="glass grid gap-6 p-6 md:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-                <h2 className="section-title !text-[32px] md:!text-[48px]">Hiring for a role like this?</h2>
+                <h2 className="section-title !text-[32px] md:!text-[48px]">Building something similar?</h2>
                 <div className="flex flex-col gap-3 sm:flex-row">
                   {data ? <DownloadCvButton url={data.cvUrl} fileName={data.cvFileName} /> : null}
                   <a
@@ -218,7 +218,7 @@ export default function ProjectDetail() {
                   <div className="flex flex-col justify-center gap-4 p-6 md:p-10">
                     <span className="eyebrow">Next project</span>
                     <span className="text-[1.8rem] font-extrabold leading-tight tracking-[-0.03em] md:text-[2.4rem]">{data.next.title}</span>
-                    <span className="text-[1.05rem] text-[#d6efe5]">{data.next.summary}</span>
+                    <span className="text-[1.05rem] text-[var(--ink-soft)]">{data.next.summary}</span>
                     <span className="btn btn-cyan mt-2 self-start">
                       Open <ArrowIcon />
                     </span>

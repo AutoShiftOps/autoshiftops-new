@@ -139,21 +139,21 @@ export function CallBooking() {
           <div className="grid gap-4 p-[3px] sm:grid-cols-2">
             <label className="block">
               <span className="field-label">Your name</span>
-              <input className="field" value={form.name} onChange={set("name")} autoComplete="name" placeholder="Hannah Okafor" aria-invalid={!!errors.name} disabled={!slot} />
-              {errors.name ? <span className="mt-2 block text-[#ff92c6]">{errors.name}</span> : null}
+              <input className="field" value={form.name} onChange={set("name")} autoComplete="name" placeholder="Jane Doe" aria-invalid={!!errors.name} disabled={!slot} />
+              {errors.name ? <span className="mt-2 block text-[#FF9B9B]">{errors.name}</span> : null}
             </label>
             <label className="block">
               <span className="field-label">Work email</span>
-              <input className="field" type="email" value={form.email} onChange={set("email")} autoComplete="email" placeholder="you@company.com" aria-invalid={!!errors.email} disabled={!slot} />
-              {errors.email ? <span className="mt-2 block text-[#ff92c6]">{errors.email}</span> : null}
+              <input className="field" type="email" value={form.email} onChange={set("email")} autoComplete="email" placeholder="you@example.com" aria-invalid={!!errors.email} disabled={!slot} />
+              {errors.email ? <span className="mt-2 block text-[#FF9B9B]">{errors.email}</span> : null}
             </label>
             <label className="block">
-              <span className="field-label">Company</span>
-              <input className="field" value={form.company} onChange={set("company")} autoComplete="organization" placeholder="Brightlane Labs" disabled={!slot} />
+              <span className="field-label">Company or project (optional)</span>
+              <input className="field" value={form.company} onChange={set("company")} autoComplete="organization" placeholder="Acme Corp" disabled={!slot} />
             </label>
             <label className="block">
-              <span className="field-label">Role you're hiring for</span>
-              <input className="field" value={form.hiringFor} onChange={set("hiringFor")} placeholder="Senior front-end engineer" disabled={!slot} />
+              <span className="field-label">Topic</span>
+              <input className="field" value={form.hiringFor} onChange={set("hiringFor")} placeholder="QueryTuner feedback, consulting, speaking..." disabled={!slot} />
             </label>
             <label className="block sm:col-span-2">
               <span className="field-label">Anything to know before we talk?</span>

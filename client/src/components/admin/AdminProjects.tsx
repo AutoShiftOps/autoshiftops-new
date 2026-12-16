@@ -43,7 +43,7 @@ const blankDraft = (): Draft => ({
   roleDetail: "",
   changesText: "",
   process: [],
-  results: [{ label: "Load time", before: "", after: "", unit: "s", better: "lower" }],
+  results: [],
   stackText: "",
   coverImage: "",
   repoUrl: "",
@@ -81,7 +81,7 @@ function ImageField({ value, onChange, label }: { value: string; onChange: (url:
     <div>
       <span className="field-label">{label}</span>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl border border-[rgba(174,240,211,0.2)] bg-[#072a20] sm:w-[200px]">
+        <div className="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--panel)] sm:w-[200px]">
           {value ? <img src={value} alt="" className="h-full w-full object-cover" /> : null}
         </div>
         <div className="flex flex-1 flex-col gap-2">
@@ -197,7 +197,7 @@ function Editor({ initial, onClose }: { initial: Draft; onClose: () => void }) {
           </select>
         </label>
         <label className="block">
-          <span className="field-label">Client or company</span>
+          <span className="field-label">Status label (e.g. Live, Open source)</span>
           <input className="field" value={d.client} onChange={e => set("client", e.target.value)} />
         </label>
         <label className="block">
@@ -209,7 +209,7 @@ function Editor({ initial, onClose }: { initial: Draft; onClose: () => void }) {
           <input className="field" value={d.role} onChange={e => set("role", e.target.value)} placeholder="Lead front-end engineer" />
         </label>
         <label className="block md:col-span-2">
-          <span className="field-label">What changed (card text)</span>
+          <span className="field-label">Short summary (card text)</span>
           <textarea className="field" required minLength={10} rows={3} value={d.summary} onChange={e => set("summary", e.target.value)} />
         </label>
         <label className="block md:col-span-2">
@@ -235,7 +235,7 @@ function Editor({ initial, onClose }: { initial: Draft; onClose: () => void }) {
         {d.results.map((r, i) => {
           const patch = (k: keyof typeof r, v: string) => set("results", d.results.map((x, j) => (j === i ? { ...x, [k]: v } : x)));
           return (
-            <div key={i} className="grid grid-cols-2 items-end gap-3 rounded-2xl border border-[rgba(174,240,211,0.16)] p-3 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(200px,1.4fr)_auto]">
+            <div key={i} className="grid grid-cols-2 items-end gap-3 rounded-2xl border border-[var(--border)] p-3 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(200px,1.4fr)_auto]">
               <label className="col-span-2 block lg:col-span-1">
                 <span className="field-label">Label</span>
                 <input className="field" placeholder="Load time" value={r.label} onChange={e => patch("label", e.target.value)} />
@@ -259,7 +259,7 @@ function Editor({ initial, onClose }: { initial: Draft; onClose: () => void }) {
                   <option value="higher">Higher</option>
                 </select>
               </label>
-              <button type="button" className="btn btn-danger col-span-2 lg:col-span-1" disabled={d.results.length <= 1} onClick={() => set("results", d.results.filter((_, j) => j !== i))}>
+              <button type="button" className="btn btn-danger col-span-2 lg:col-span-1" disabled={d.results.length === 0} onClick={() => set("results", d.results.filter((_, j) => j !== i))}>
                 Remove
               </button>
             </div>
@@ -277,7 +277,7 @@ function Editor({ initial, onClose }: { initial: Draft; onClose: () => void }) {
       <section className="flex flex-col gap-4">
         <div className="field-label !mb-0">Process images</div>
         {d.process.map((p, i) => (
-          <div key={i} className="flex flex-col gap-3 rounded-2xl border border-[rgba(174,240,211,0.16)] p-4">
+          <div key={i} className="flex flex-col gap-3 rounded-2xl border border-[var(--border)] p-4">
             <ImageField label={`Image ${i + 1}`} value={p.image} onChange={v => set("process", d.process.map((x, j) => (j === i ? { ...x, image: v } : x)))} />
             <input className="field" placeholder="Caption" value={p.caption} onChange={e => set("process", d.process.map((x, j) => (j === i ? { ...x, caption: e.target.value } : x)))} aria-label="Caption" />
             <button type="button" className="btn btn-danger self-start" onClick={() => set("process", d.process.filter((_, j) => j !== i))}>

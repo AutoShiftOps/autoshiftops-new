@@ -4,7 +4,7 @@ import { Link } from "wouter";
 import { useInView } from "@/lib/hooks";
 import { improvement, unitJoiner } from "@/lib/metrics";
 import type { PublicProject } from "@/lib/types";
-import { ArrowIcon, GithubIcon } from "./site";
+import { ArrowIcon, ExternalIcon, GithubIcon } from "./site";
 
 const TAG_TONES = ["", "tone-amber", "tone-magenta"];
 
@@ -17,7 +17,7 @@ export function ResultLine({ result }: { result: PublicProject["results"][number
       <div className="min-w-0">
         <div className="mono muted">{result.label}</div>
         <div className="mono mt-1 flex items-baseline gap-3 text-[1.6rem] leading-none tracking-[-0.04em] md:text-[2rem]">
-          <span className="text-[#ff92c6] line-through decoration-2 opacity-80">
+          <span className="text-[var(--before)] line-through decoration-2 opacity-80">
             {result.before}
             {u}
           </span>
@@ -29,7 +29,7 @@ export function ResultLine({ result }: { result: PublicProject["results"][number
         </div>
       </div>
       {change ? (
-        <span className="rounded-full border border-[rgba(53,224,208,0.4)] bg-[rgba(53,224,208,0.1)] px-4 py-2 mono text-[1rem] text-[#83f0e4]">
+        <span className="rounded-full border border-[rgba(79,209,165,0.45)] bg-[rgba(79,209,165,0.12)] px-4 py-2 mono text-[1rem] text-[var(--good)]">
           {change}
         </span>
       ) : null}
@@ -47,7 +47,7 @@ function ProjectCard({ project, index }: { project: PublicProject; index: number
       style={{ transitionDelay: `${(index % 2) * 90}ms` }}
     >
       <Link href={`/work/${project.slug}`} className="group block" aria-label={project.title}>
-        <div className="relative aspect-[16/10] overflow-hidden border-b border-[rgba(174,240,211,0.16)] bg-[#072a20]">
+        <div className="relative aspect-[16/10] overflow-hidden border-b border-[var(--border)] bg-[var(--panel)]">
           <img src={project.coverImage} alt="" loading="lazy" className="cover h-full w-full object-cover" />
         </div>
       </Link>
@@ -64,9 +64,9 @@ function ProjectCard({ project, index }: { project: PublicProject; index: number
             {project.title}
           </h3>
         </Link>
-        <p className="text-[1.05rem] leading-relaxed text-[#d6efe5]">{project.summary}</p>
+        <p className="text-[1.05rem] leading-relaxed text-[var(--ink-soft)]">{project.summary}</p>
         {first ? (
-          <div className="rounded-2xl border border-[rgba(174,240,211,0.16)] bg-[rgba(4,30,22,0.45)] p-5">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--panel-2)] p-5">
             <ResultLine result={first} />
           </div>
         ) : null}
@@ -79,8 +79,13 @@ function ProjectCard({ project, index }: { project: PublicProject; index: number
         </div>
         <div className="mt-auto flex flex-wrap gap-3 pt-2">
           <Link href={`/work/${project.slug}`} className="btn btn-cyan flex-1 sm:flex-none">
-            Case study <ArrowIcon />
+            Details <ArrowIcon />
           </Link>
+          {project.liveUrl ? (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-quiet flex-1 sm:flex-none">
+              <ExternalIcon /> Live site
+            </a>
+          ) : null}
           {project.repoUrl ? (
             <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-quiet flex-1 sm:flex-none">
               <GithubIcon /> Code
@@ -107,9 +112,12 @@ export function ProjectsSection({ projects }: { projects: PublicProject[] }) {
     <section id="projects" className="section scroll-mt-4" aria-labelledby="projects-title">
       <div className="container-x">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <h2 id="projects-title" className="section-title">
-            Projects
-          </h2>
+          <div>
+            <div className="eyebrow">ls ~/projects</div>
+            <h2 id="projects-title" className="section-title mt-3">
+              Projects
+            </h2>
+          </div>
           <div className="no-scrollbar -mx-[22px] flex gap-2 overflow-x-auto px-[22px] md:mx-0 md:px-0" role="tablist" aria-label="Filter projects">
             <button type="button" role="tab" className="tab" aria-selected={filter === "all"} onClick={() => setFilter("all")}>
               All<span className="count">{projects.length}</span>

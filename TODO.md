@@ -1,12 +1,11 @@
-# TODO — Priya Nair portfolio (T23-B)
+# TODO — Sajja portfolio (rebuilt from template NaGuud2Bjj7UX7aomxnS9Z)
 
-- [x] **Hero (first screen)** — recruiter sees at once who she is and what she does: name, role, city, open-to-work status. Headline kept as is: "I build fast, reliable web apps." Follows the approved cover: portrait left, two-line headline right, frosted editor panel with project tabs (Checkout / Search / Dashboard), "Open to work" badge, load time 2.4s → 0.6s with shrinking bar, stack tags React / Node / Postgres, "Download CV → Downloaded ✓".
-- [x] **Project list** — 3–6 projects with large images, filter by type with selected state; cards say what changed and how much faster; stack as tags; code repository link.
-- [x] **Project detail** — background, Priya's role, process images, result numbers (before → after), stack tags, repo link, next project, CV / call actions.
-- [x] **CV download** — one-page PDF download for HR filing; button changes to "Downloaded ✓".
-- [x] **Contact and call booking** — email, phone, LinkedIn, WhatsApp as links; book a 15-minute call: pick day + time, details, saved to database, owner notification, private status page `/call/:token` with live status, history, change time / cancel / accept new time, prefilled email/WhatsApp to Priya.
-- [x] **Owner dashboard `/admin`** — Manus login, owner (admin role) only; add / edit / delete projects, reorder, show/hide, featured in hero; change open-to-work status and note; replace CV; handle calls (confirm with meeting link, propose new time, decline).
-- [x] **Data and seed** — real database tables; fictional seed (1 profile, 6 projects, 3 call requests with history) inserted once on first start; no real people, 555 numbers, example.com emails.
-- [x] **Re-branding** — every brand value in `shared/brand.config.ts`; theme colors as CSS variables; SVG wordmark + mark in `client/public/brand/`, favicon from mark; `logoUrl` in `app.config.ts`; `CUSTOMIZE.md` (8 sections) and `README.md`.
-- [x] **Quality** — desktop text ≥18px, mobile ≥16px, tap targets ≥56px; responsive at 390px and 1440px; Inter + DM Mono loaded; `manus-routes.json`; no descriptive copy about the site; nothing from the Drop list (no application tracking, job search, assessments, multilingual CV, password projects, testimonials, blog, analytics).
-- [ ] **Publish** — push to `origin/main`, publish, request public access once, 1920×1080 cover screenshot, Notion draft; Notion row after the site is public.
+- [x] **Hero** — terminal-window framed portrait (owner's photo), editor tabs, stack, status.
+- [x] **Status bar** — availability line under the nav.
+- [x] **Projects** — 7 AutoShiftOps projects (live / open source / in the lab), live + code links, detail pages ("Why it exists", "What it does", stack).
+- [x] **Credentials** — 5 verified certifications with badge links.
+- [x] **Writing** — latest blog posts linking to autoshiftops.com/blog.
+- [x] **About** — bio, skills, CV card (2-page resume).
+- [x] **Contact and call booking** — email + social rows; 15-minute call: pick day + time, saved to database, owner notification, private `/call/:token` page, change time / cancel.
+- [x] **Admin** — profile, projects, calls, CV upload.
+- [ ] Connect autoshiftops.com as the custom domain after publishing.

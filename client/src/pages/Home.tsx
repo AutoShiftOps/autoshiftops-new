@@ -2,8 +2,8 @@ import { brand, type StatusKey } from "@shared/brand.config";
 import { useEffect } from "react";
 import { Hero } from "@/components/Hero";
 import { ProjectsSection } from "@/components/Projects";
-import { AboutSection, ContactSection } from "@/components/Sections";
-import { SiteFooter, SiteNav, StatusPill } from "@/components/site";
+import { AboutSection, ContactSection, CredentialsSection, WritingSection } from "@/components/Sections";
+import { SiteFooter, SiteNav, StatusBar, StatusPill } from "@/components/site";
 import { usePageTitle } from "@/lib/hooks";
 import { trpc } from "@/lib/trpc";
 
@@ -28,6 +28,7 @@ export default function Home() {
   return (
     <div className="forest grain min-h-screen overflow-x-clip">
       <SiteNav />
+      <StatusBar status={status} />
       <main>
         {isLoading ? (
           <div className="hero" aria-busy="true" />
@@ -43,6 +44,8 @@ export default function Home() {
           </div>
         ) : null}
         {projects.length ? <ProjectsSection projects={projects} /> : null}
+        <CredentialsSection />
+        <WritingSection />
         <AboutSection cvUrl={cvUrl} cvFileName={cvFileName} cvUpdatedAt={data?.profile?.cvUpdatedAt ?? null} />
         <ContactSection />
       </main>

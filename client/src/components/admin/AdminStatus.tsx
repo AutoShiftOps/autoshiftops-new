@@ -64,8 +64,8 @@ export function AdminStatus({ profile }: { profile: AdminOverview["profile"] }) 
 
       <section className="glass p-6 md:p-8">
         <h2 className="text-[1.5rem] font-extrabold tracking-[-0.02em]">CV</h2>
-        <div className="mt-6 flex items-center gap-4 rounded-2xl border border-[rgba(174,240,211,0.18)] bg-[rgba(4,30,22,0.5)] p-4">
-          <div className="grid h-14 w-12 shrink-0 place-items-center rounded-md bg-[#f6fbf8] mono text-[0.8rem] font-bold text-[#0e7e70]">PDF</div>
+        <div className="mt-6 flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--panel-2)] p-4">
+          <div className="grid h-14 w-12 shrink-0 place-items-center rounded-md bg-[#E7EDF2] mono text-[0.8rem] font-bold text-[#1F7A5F]">PDF</div>
           <div className="min-w-0 flex-1">
             <div className="mono truncate">{profile?.cvFileName ?? brand.cv.defaultFileName}</div>
             <div className="muted">{updated}</div>
@@ -102,7 +102,7 @@ export function AdminStatus({ profile }: { profile: AdminOverview["profile"] }) 
         </label>
         {profile?.cvUrl && profile.cvUrl !== brand.cv.defaultUrl ? (
           <button type="button" className="btn btn-quiet mt-3 w-full" disabled={resetCv.isPending} onClick={() => resetCv.mutate()}>
-            Use the sample CV again
+            Use the default CV again
           </button>
         ) : null}
       </section>

@@ -123,8 +123,8 @@ const projectInput = z.object({
         better: z.enum(["lower", "higher"]),
       }),
     )
-    .min(1)
-    .max(6),
+    .max(6)
+    .default([]),
   stack: z.array(z.string().trim().min(1).max(40)).max(10).default([]),
   coverImage: imagePath,
   repoUrl: httpUrl.default(""),
@@ -250,7 +250,7 @@ export const appRouter = router({
           [
             `${call.name} <${call.email}> asked for a ${brand.calls.durationMinutes}-minute call.`,
             `Time: ${ownerTime(call.slotStart)}`,
-            call.hiringFor ? `Hiring for: ${call.hiringFor}` : "",
+            call.hiringFor ? `Topic: ${call.hiringFor}` : "",
             call.note ? `Note: ${call.note}` : "",
             "Confirm, propose another time or decline in /admin.",
           ]

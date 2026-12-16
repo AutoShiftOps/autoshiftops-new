@@ -1,62 +1,12 @@
 import { brand, type StatusKey } from "@shared/brand.config";
 import { useState } from "react";
 import { Link } from "wouter";
-import { useMetricRun } from "@/lib/hooks";
-import { improvement } from "@/lib/metrics";
 import type { PublicProject } from "@/lib/types";
-import { DownloadCvButton, StatusPill } from "./site";
-
-type Bar = [tone: "cyan" | "amber" | "magenta" | "dim", width: number];
-type Line = [indent: number, bars: Bar[]];
-
-/** Abstract "code" per tab. Widths are in cover pixels of a 372px column. */
-const PATTERNS: Line[][] = [
-  [
-    [0, [["magenta", 53], ["cyan", 132], ["amber", 39]]],
-    [1, [["amber", 76], ["cyan", 149]]],
-    [2, [["magenta", 48], ["dim", 161]]],
-    [2, [["cyan", 103], ["amber", 82]]],
-    [1, [["magenta", 68], ["cyan", 113], ["dim", 34]]],
-  ],
-  [
-    [0, [["amber", 64], ["cyan", 98], ["magenta", 44]]],
-    [1, [["cyan", 120], ["dim", 90]]],
-    [2, [["magenta", 58], ["cyan", 140]]],
-    [1, [["amber", 92], ["dim", 70]]],
-    [0, [["cyan", 84], ["magenta", 52], ["amber", 40]]],
-  ],
-  [
-    [0, [["cyan", 72], ["amber", 110]]],
-    [1, [["magenta", 46], ["cyan", 128], ["dim", 40]]],
-    [2, [["amber", 88], ["cyan", 96]]],
-    [2, [["dim", 150], ["magenta", 36]]],
-    [1, [["cyan", 104], ["amber", 60]]],
-  ],
-];
+import { DownloadCvButton, ExternalIcon, GithubIcon, StatusPill } from "./site";
 
 const TAG_TONES = ["", "tone-amber", "tone-magenta"];
 
-function CodeBars({ pattern }: { pattern: Line[] }) {
-  return (
-    <div className="code-bars ed-code" aria-hidden="true">
-      {pattern.map(([indent, bars], i) => (
-        <div className="line" key={i} style={{ paddingLeft: `${(indent * 32 * 100) / 372}%` }}>
-          {[0, 1, 2].map(j => {
-            const bar = bars[j];
-            return (
-              <i
-                key={j}
-                className={bar && bar[0] !== "cyan" ? bar[0] : undefined}
-                style={{ width: bar ? `${(bar[1] * 100) / 372}%` : 0, display: bar ? undefined : "none" }}
-              />
-            );
-          })}
-        </div>
-      ))}
-    </div>
-  );
-}
-
+/** Terminal-style transcript for the selected project. Text comes from the project's own "what it does" list. */
 export function HeroEditor({
   projects,
   status,
@@ -71,12 +21,7 @@ export function HeroEditor({
   const featured = projects.filter(p => p.featured);
   const tabs = (featured.length ? featured : projects).slice(0, 3);
   const [index, setIndex] = useState(0);
-  const [touched, setTouched] = useState(false);
   const current = tabs[Math.min(index, tabs.length - 1)];
-  const result = current?.results[0];
-  const run = useMetricRun(result, `${current?.id ?? "none"}`, touched ? 120 : 650);
-  const unit = result?.unit ?? "";
-  const change = result ? improvement(result) : "";
 
   return (
     <section className="editor glass anim-panel" aria-label="Selected projects and CV" style={{ ["--d" as string]: "0.9s" }}>
@@ -89,10 +34,7 @@ export function HeroEditor({
               role="tab"
               className="tab"
               aria-selected={i === index}
-              onClick={() => {
-                setTouched(true);
-                setIndex(i);
-              }}
+              onClick={() => setIndex(i)}
             >
               {p.tabLabel}
             </button>
@@ -100,19 +42,25 @@ export function HeroEditor({
         </div>
         <StatusPill status={status} className="ed-status" />
         <div className="ed-rule" aria-hidden="true" />
-        <CodeBars pattern={PATTERNS[index % PATTERNS.length]} />
-        <div className="ed-metric" role="tabpanel">
-          {current && result ? (
-            <Link href={`/work/${current.slug}`} className="ed-metric-link" aria-label={`${current.title}: ${result.label} ${result.before} to ${result.after}${unit}`}>
-              <div className="metric-label">{result.label}</div>
-              <div className="metric-value" aria-hidden="true">
-                <span>{run.text}</span>
-                {unit ? <span className="unit">{unit}</span> : null}
+        <div className="ed-term" role="tabpanel">
+          {current ? (
+            <Link href={`/work/${current.slug}`} className="ed-term-link" aria-label={`${current.title}: open details`}>
+              <div className="ln cmd">
+                <span className="sig">$</span>
+                <span className="tx">cat {current.slug}.md</span>
               </div>
-              <div className="load-track" aria-hidden="true">
-                <div className="load-bar" style={{ width: `${run.width}%` }} />
+              {current.changes.slice(0, 3).map(c => (
+                <div className="ln" key={c}>
+                  <span className="sig">▸</span>
+                  <span className="tx">{c}</span>
+                </div>
+              ))}
+              <div className="ln meta">
+                <span className="sig">●</span>
+                <span className="tx">
+                  {current.client} · {current.year} · open details →
+                </span>
               </div>
-              {change ? <div className="metric-change">{run.done ? change : " "}</div> : null}
             </Link>
           ) : null}
         </div>
@@ -123,7 +71,18 @@ export function HeroEditor({
             </span>
           ))}
         </div>
-        <DownloadCvButton url={cvUrl} fileName={cvFileName} className="ed-cta" />
+        <div className="ed-actions">
+          {current?.liveUrl ? (
+            <a href={current.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-cyan ed-live">
+              <ExternalIcon /> Try it live
+            </a>
+          ) : current?.repoUrl ? (
+            <a href={current.repoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-cyan ed-live">
+              <GithubIcon /> View code
+            </a>
+          ) : null}
+          <DownloadCvButton url={cvUrl} fileName={cvFileName} className="ed-cta" />
+        </div>
       </div>
     </section>
   );
@@ -159,7 +118,19 @@ export function Hero({
         <span>{brand.city}</span>
       </p>
       <div className="hero-portrait anim-rise" style={{ ["--d" as string]: "0.1s" }}>
-        <img src={brand.portrait.src} alt={brand.portrait.alt} fetchPriority="high" />
+        <div className="frame">
+          <div className="frame-bar" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <span>sajja@autoshiftops:~</span>
+          </div>
+          <img src={brand.portrait.src} alt={brand.portrait.alt} fetchPriority="high" />
+          <div className="frame-tag">
+            <span className="dot" aria-hidden="true" />
+            13+ yrs in production ops
+          </div>
+        </div>
       </div>
       <div className="hero-panel">
         <div className="syntax-light anim-panel" aria-hidden="true" style={{ ["--d" as string]: "0.9s" }}>

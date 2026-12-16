@@ -1,10 +1,23 @@
 import { brand } from "@shared/brand.config";
 import { useInView } from "@/lib/hooks";
-import { whatsapp } from "@/lib/time";
 import { CallBooking } from "./CallBooking";
-import { DownloadCvButton, GithubIcon, LinkedinIcon, MailIcon, PhoneIcon, WhatsappIcon } from "./site";
+import {
+  ArrowIcon,
+  DownloadCvButton,
+  ExternalIcon,
+  GithubIcon,
+  LetterIcon,
+  LinkedinIcon,
+  MailIcon,
+  VerifiedIcon,
+  YoutubeIcon,
+} from "./site";
 
 const TONE_CLASS: Record<string, string> = { cyan: "", amber: "tone-amber", magenta: "tone-magenta" };
+
+const fmtDay = new Intl.DateTimeFormat(brand.locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+/* ------------------------------------------------------------ about + CV */
 
 export function AboutSection({ cvUrl, cvFileName, cvUpdatedAt }: { cvUrl: string; cvFileName: string; cvUpdatedAt: string | null }) {
   const { ref, inView } = useInView<HTMLDivElement>();
@@ -12,11 +25,12 @@ export function AboutSection({ cvUrl, cvFileName, cvUpdatedAt }: { cvUrl: string
     ? new Intl.DateTimeFormat(brand.locale, { month: "long", year: "numeric" }).format(new Date(cvUpdatedAt))
     : null;
   return (
-    <section id="cv" className="section scroll-mt-4" aria-labelledby="about-title">
+    <section id="about" className="section scroll-mt-4" aria-labelledby="about-title">
       <div ref={ref} className={`container-x reveal ${inView ? "is-in" : ""}`}>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-20">
           <div>
-            <h2 id="about-title" className="section-title max-w-[14ch]">
+            <div className="eyebrow">cat about.md</div>
+            <h2 id="about-title" className="section-title mt-3 max-w-[16ch]">
               {brand.about.heading}
             </h2>
             <div className="prose-site mt-8 max-w-[62ch]">
@@ -59,14 +73,16 @@ export function AboutSection({ cvUrl, cvFileName, cvUpdatedAt }: { cvUrl: string
               </div>
               <div className="min-w-0">
                 <div className="mono break-all text-[1.05rem]">{cvFileName}</div>
-                <div className="muted mt-1">1 page · PDF{updated ? ` · ${updated}` : ""}</div>
+                <div className="muted mt-1">
+                  {brand.cv.pages} pages · PDF{updated ? ` · ${updated}` : ""}
+                </div>
               </div>
             </div>
             <DownloadCvButton url={cvUrl} fileName={cvFileName} className="mt-7 w-full" />
             <div className="hairline my-7" />
             <ol className="flex flex-col gap-5">
               {brand.experience.map(job => (
-                <li key={job.years} className="grid grid-cols-[1fr] gap-1 sm:grid-cols-[150px_1fr] sm:gap-4">
+                <li key={job.title} className="grid grid-cols-[1fr] gap-1 sm:grid-cols-[110px_1fr] sm:gap-4">
                   <span className="mono muted">{job.years}</span>
                   <span>
                     <span className="block font-bold">{job.title}</span>
@@ -82,23 +98,121 @@ export function AboutSection({ cvUrl, cvFileName, cvUpdatedAt }: { cvUrl: string
   );
 }
 
+/* ------------------------------------------------------------ credentials */
+
+export function CredentialsSection() {
+  const { ref, inView } = useInView<HTMLDivElement>();
+  return (
+    <section id="credentials" className="section scroll-mt-4" aria-labelledby="credentials-title">
+      <div ref={ref} className={`container-x reveal ${inView ? "is-in" : ""}`}>
+        <div className="flex flex-col gap-3">
+          <div className="eyebrow">ls ~/credentials</div>
+          <h2 id="credentials-title" className="section-title">
+            Credentials
+          </h2>
+        </div>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-5">
+          {brand.credentials.map(c => (
+            <li key={c.name}>
+              <a
+                href={c.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cred-card glass-soft group flex h-full items-center gap-4 p-4 lg:flex-col lg:items-start lg:gap-3 lg:p-5"
+                aria-label={`${c.name} by ${c.issuer} — verify badge`}
+              >
+                <img src={c.image} alt="" loading="lazy" className="h-16 w-16 flex-none object-contain lg:h-20 lg:w-20" />
+                <span className="min-w-0">
+                  <span className="block font-bold leading-snug">{c.name}</span>
+                  <span className="muted mono text-[0.85rem]">{c.issuer}</span>
+                  <span className="mt-2 flex items-center gap-1.5 text-[0.85rem] font-semibold text-[var(--brand-cyan)]">
+                    <VerifiedIcon className="h-4 w-4" /> Verify badge
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------ writing */
+
+export function WritingSection() {
+  const { ref, inView } = useInView<HTMLDivElement>();
+  return (
+    <section id="writing" className="section scroll-mt-4" aria-labelledby="writing-title">
+      <div ref={ref} className={`container-x reveal ${inView ? "is-in" : ""}`}>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <div className="eyebrow">tail -f ~/blog</div>
+            <h2 id="writing-title" className="section-title mt-3">
+              Writing
+            </h2>
+          </div>
+          <a href={brand.writing.allUrl} target="_blank" rel="noopener noreferrer" className="btn btn-quiet self-start lg:self-auto">
+            {brand.writing.allLabel} <ExternalIcon />
+          </a>
+        </div>
+        <ol className="mt-10 divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
+          {brand.writing.posts.map(post => (
+            <li key={post.href}>
+              <a
+                href={post.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="post-row group grid grid-cols-[minmax(0,1fr)] gap-1 px-1 py-5 md:grid-cols-[130px_minmax(0,1fr)_auto] md:items-baseline md:gap-6"
+              >
+                <span className="mono muted text-[0.9rem]">{fmtDay.format(new Date(`${post.date}T12:00:00Z`))}</span>
+                <span className="flex min-w-0 flex-col gap-1">
+                  <span className="text-[1.15rem] font-bold leading-snug transition-colors group-hover:text-[var(--brand-cyan)]">{post.title}</span>
+                  <span className="mono muted text-[0.85rem]">{post.tag} · {post.minutes} min read</span>
+                </span>
+                <span className="hidden text-[var(--brand-ink-muted)] transition-colors group-hover:text-[var(--brand-cyan)] md:block" aria-hidden="true">
+                  <ArrowIcon className="h-5 w-5" />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------ contact + booking */
+
 export function ContactSection() {
-  const hello = `Hi ${brand.shortName}, I saw your portfolio and would like to talk about a role.`;
   const rows = [
     { href: `mailto:${brand.contact.email}`, icon: <MailIcon />, label: "Email", value: brand.contact.email, external: false },
     { href: brand.contact.linkedin, icon: <LinkedinIcon />, label: "LinkedIn", value: brand.contact.linkedin.replace(/^https?:\/\/(www\.)?/, ""), external: true },
     { href: brand.contact.github, icon: <GithubIcon />, label: "GitHub", value: brand.contact.github.replace(/^https?:\/\//, ""), external: true },
-    { href: whatsapp(hello), icon: <WhatsappIcon />, label: "WhatsApp", value: brand.contact.phoneDisplay, external: true },
-    { href: `tel:${brand.contact.phoneDial}`, icon: <PhoneIcon />, label: "Phone", value: brand.contact.phoneDisplay, external: false },
+    { href: brand.contact.youtube, icon: <YoutubeIcon />, label: "YouTube", value: brand.contact.youtube.replace(/^https?:\/\//, ""), external: true },
+    { href: brand.contact.devto, icon: <LetterIcon text="DEV" />, label: "dev.to", value: brand.contact.devto.replace(/^https?:\/\//, ""), external: true },
+    { href: brand.contact.medium, icon: <LetterIcon text="M" />, label: "Medium", value: brand.contact.medium.replace(/^https?:\/\//, ""), external: true },
+    { href: brand.contact.dzone, icon: <LetterIcon text="DZ" />, label: "DZone", value: "dzone.com/users/5524033", external: true },
+    { href: brand.contact.substack, icon: <LetterIcon text="SS" />, label: "Substack", value: brand.contact.substack.replace(/^https?:\/\//, ""), external: true },
   ];
   return (
     <section id="call" className="section scroll-mt-4" aria-labelledby="call-title">
-      <div className="container-x grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+      <div className="container-x grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
         <div>
-          <h2 id="call-title" className="section-title max-w-[12ch]">
-            Book a <span className="whitespace-nowrap">{brand.calls.durationMinutes}&#8209;minute</span> call
+          <div className="eyebrow">contact --help</div>
+          <h2 id="call-title" className="section-title mt-3 max-w-[13ch]">
+            Get in touch
           </h2>
-          <ul className="mt-10 flex flex-col gap-3">
+          <p className="prose-site mt-6 max-w-[46ch]">
+            <span>
+              Open to conversations about DevOps consulting, AI-tooling collaborations, speaking, or general questions about QueryTuner.
+            </span>
+          </p>
+          <a href={`mailto:${brand.contact.email}`} className="btn btn-amber mt-8 w-full sm:w-auto">
+            <MailIcon /> Email me directly
+          </a>
+          <p className="muted mt-4">Based in Mississauga, Ontario (EST) — I usually reply within 2–3 business days.</p>
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2">
             {rows.map(r => (
               <li key={r.label}>
                 <a className="link-row" href={r.href} target={r.external ? "_blank" : undefined} rel={r.external ? "noopener noreferrer" : undefined}>

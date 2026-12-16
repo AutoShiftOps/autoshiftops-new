@@ -3,18 +3,18 @@ import { useMemo, useState } from "react";
 import { Link, useParams } from "wouter";
 import { toast } from "sonner";
 import { SlotPicker } from "@/components/CallBooking";
-import { CalendarIcon, ExternalIcon, MailIcon, SiteFooter, SiteNav, WhatsappIcon } from "@/components/site";
+import { CalendarIcon, ExternalIcon, MailIcon, SiteFooter, SiteNav } from "@/components/site";
 import { usePageTitle } from "@/lib/hooks";
 import { trpc } from "@/lib/trpc";
-import { dateTime, icsFile, localTimeZone, mailto, relativeAgo, timeOnly, whatsapp, zoneLabel } from "@/lib/time";
+import { dateTime, icsFile, localTimeZone, mailto, relativeAgo, timeOnly, zoneLabel } from "@/lib/time";
 import NotFound from "./NotFound";
 
 const STATUS: Record<string, { title: string; tone: string; dot: string }> = {
   requested: { title: "Request sent", tone: "Waiting for confirmation", dot: "var(--brand-amber)" },
   confirmed: { title: "Call confirmed", tone: "Confirmed", dot: "var(--brand-cyan)" },
   proposed: { title: "New time suggested", tone: "Your answer needed", dot: "var(--brand-magenta)" },
-  declined: { title: "This call won't happen", tone: "Declined", dot: "#6e9c8b" },
-  cancelled: { title: "You cancelled this call", tone: "Cancelled", dot: "#6e9c8b" },
+  declined: { title: "This call won't happen", tone: "Declined", dot: "var(--dot-off)" },
+  cancelled: { title: "You cancelled this call", tone: "Cancelled", dot: "var(--dot-off)" },
 };
 
 const EVENT_LABEL: Record<string, string> = {
@@ -92,7 +92,7 @@ export default function CallStatus() {
               </span>
               <h1 className="display mt-6 text-[40px] md:text-[60px]">{meta.title}</h1>
 
-              <div className="mt-8 rounded-2xl border border-[rgba(174,240,211,0.18)] bg-[rgba(4,30,22,0.5)] p-5 md:p-7">
+              <div className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--panel-2)] p-5 md:p-7">
                 {call.status === "proposed" ? (
                   <div className="mono muted mb-2 line-through">{dateTime(call.slotStart, tz)}</div>
                 ) : null}
@@ -191,9 +191,6 @@ export default function CallStatus() {
                   <a className="btn btn-quiet w-full" href={mailto(`Our call — ${call.name}`, message)}>
                     <MailIcon /> Email
                   </a>
-                  <a className="btn btn-quiet w-full" href={whatsapp(message)} target="_blank" rel="noopener noreferrer">
-                    <WhatsappIcon /> WhatsApp
-                  </a>
                   <button
                     type="button"
                     className={`btn w-full ${copied ? "btn-cyan" : "btn-quiet"}`}
@@ -217,7 +214,7 @@ export default function CallStatus() {
                 <ol className="mt-5 flex flex-col gap-5 border-l border-[var(--hairline)] pl-5">
                   {[...events].reverse().map(e => (
                     <li key={e.id} className="relative">
-                      <span className="absolute -left-[27px] top-[7px] h-3 w-3 rounded-full bg-[var(--brand-cyan)] shadow-[0_0_0_4px_rgba(53,224,208,0.14)]" />
+                      <span className="absolute -left-[27px] top-[7px] h-3 w-3 rounded-full bg-[var(--brand-cyan)] shadow-[0_0_0_4px_rgba(79,209,165,0.16)]" />
                       <div className="font-semibold">{EVENT_LABEL[e.type] ?? e.type}</div>
                       <div className="muted">
                         {e.type === "rescheduled" || e.type === "accepted" ? `${e.detail ? dateTime(e.detail, tz) : ""} · ` : ""}

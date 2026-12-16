@@ -98,7 +98,3 @@ export function icsFile(opts: { start: string; minutes: number; title: string; d
 
 export const mailto = (subject: string, body: string) =>
   `mailto:${brand.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-export const whatsapp = (text: string) => `https://wa.me/${brand.contact.whatsapp}?text=${encodeURIComponent(text)}`;
-
-export const sms = (text: string) => `sms:${brand.contact.phoneDial}?&body=${encodeURIComponent(text)}`;

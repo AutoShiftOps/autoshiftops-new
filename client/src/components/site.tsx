@@ -25,9 +25,9 @@ export const LinkedinIcon = (p: IconProps) => (
   </svg>
 );
 
-export const WhatsappIcon = (p: IconProps) => (
+export const YoutubeIcon = (p: IconProps) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}>
-    <path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.07.89.9-3-.2-.31a8.2 8.2 0 1 1 6.87 3.75Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.31c-.23.25-.86.84-.86 2.04s.88 2.37 1 2.53c.12.17 1.73 2.64 4.2 3.7.59.26 1.05.41 1.4.52.6.19 1.13.16 1.56.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.29Z" />
+    <path d="M23 7.5s-.22-1.56-.9-2.25c-.86-.9-1.82-.9-2.26-.96C16.7 4 12 4 12 4s-4.7 0-7.84.29c-.44.06-1.4.06-2.26.96C1.22 5.94 1 7.5 1 7.5S.78 9.33.78 11.17v1.7C.78 14.7 1 16.5 1 16.5s.22 1.56.9 2.25c.86.9 2 .87 2.5.97 1.8.17 7.6.22 7.6.22s4.7-.01 7.84-.3c.44-.06 1.4-.06 2.26-.96.68-.69.9-2.25.9-2.25s.22-1.83.22-3.67v-1.7C23.22 9.33 23 7.5 23 7.5ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z" />
   </svg>
 );
 
@@ -35,12 +35,6 @@ export const MailIcon = (p: IconProps) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}>
     <rect x="3" y="5" width="18" height="14" rx="2.5" />
     <path d="m4 7 8 6 8-6" />
-  </svg>
-);
-
-export const PhoneIcon = (p: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}>
-    <path d="M5 3h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 7.3 7.3l1.4-2.2L21 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" />
   </svg>
 );
 
@@ -69,11 +63,32 @@ export const CalendarIcon = (p: IconProps) => (
   </svg>
 );
 
+export const VerifiedIcon = (p: IconProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}>
+    <path d="m12 1.8 2.6 2.2 3.4-.3.9 3.3 2.8 1.9-1.3 3.1 1.3 3.1-2.8 1.9-.9 3.3-3.4-.3L12 22.2l-2.6-2.2-3.4.3-.9-3.3-2.8-1.9L3.6 12 2.3 8.9l2.8-1.9.9-3.3 3.4.3L12 1.8Zm-1.3 13.4 5-5-1.4-1.4-3.6 3.6-1.6-1.6-1.4 1.4 3 3Z" />
+  </svg>
+);
+
+/** Two-letter mono tile used for publishing platforms (dev.to, Medium, DZone, …). */
+export function LetterIcon({ text, className = "" }: { text: string; className?: string }) {
+  return (
+    <span className={`letter-icon ${className}`.trim()} aria-hidden="true">
+      {text}
+    </span>
+  );
+}
+
 /* ------------------------------------------------------------ brand */
 
 export function Wordmark({ className = "wordmark" }: { className?: string }) {
   if (brand.logo.wordmark) return <img src={brand.logo.wordmark} alt={brand.name} className={className} />;
-  return <span className="wordmark-text">{brand.name}</span>;
+  return (
+    <span className={`wordmark-lockup ${className}`.trim()} aria-label="AutoShiftOps">
+      <i className="dot" aria-hidden="true" />
+      <span>autoshiftops</span>
+      <i className="caret" aria-hidden="true" />
+    </span>
+  );
 }
 
 export function StatusPill({ status, className = "" }: { status: StatusKey; className?: string }) {
@@ -81,7 +96,30 @@ export function StatusPill({ status, className = "" }: { status: StatusKey; clas
   return <span className={`status-pill ${tone} ${className}`.trim()}>{brand.statusLabels[status]}</span>;
 }
 
+/* ------------------------------------------------------------ status bar */
+
+export function StatusBar({ status }: { status: StatusKey }) {
+  return (
+    <div className="statusbar" role="note" aria-label="Status">
+      <div className="statusbar-inner">
+        <span className="dot" aria-hidden="true" />
+        <strong>{brand.statusLabels[status]}</strong>
+        <span className="sep" aria-hidden="true">|</span>
+        <span>QueryTuner · SPXray · firstsignal</span>
+        <span className="sep" aria-hidden="true">|</span>
+        <span>{brand.city}</span>
+      </div>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------ nav */
+
+const NAV_LINKS = [
+  { id: "projects", label: "Projects" },
+  { id: "writing", label: "Writing" },
+  { id: "about", label: "About" },
+];
 
 export function SiteNav() {
   const go = useSectionNav();
@@ -91,16 +129,19 @@ export function SiteNav() {
         <Link href="/" className="mr-auto flex min-h-[56px] items-center" aria-label={`${brand.name}, home`}>
           <Wordmark />
         </Link>
-        <a
-          href="/#projects"
-          className="nav-link"
-          onClick={e => {
-            e.preventDefault();
-            go("projects");
-          }}
-        >
-          Projects
-        </a>
+        {NAV_LINKS.map((l, i) => (
+          <a
+            key={l.id}
+            href={`/#${l.id}`}
+            className={`nav-link ${i >= 1 ? "hide-mobile" : ""}`.trim()}
+            onClick={e => {
+              e.preventDefault();
+              go(l.id);
+            }}
+          >
+            {l.label}
+          </a>
+        ))}
         <a href={`mailto:${brand.contact.email}`} className="btn btn-ghost nav-pill">
           Email me
         </a>
@@ -146,6 +187,14 @@ export function DownloadCvButton({
 
 /* ------------------------------------------------------------ footer */
 
+const ELSEWHERE = [
+  { label: "dev.to", href: brand.contact.devto },
+  { label: "Medium", href: brand.contact.medium },
+  { label: "DZone", href: brand.contact.dzone },
+  { label: "Substack", href: brand.contact.substack },
+  { label: "Patreon", href: brand.contact.patreon },
+];
+
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
@@ -170,9 +219,23 @@ export function SiteFooter() {
           <a className="btn btn-quiet" href={brand.contact.github} target="_blank" rel="noopener noreferrer">
             <GithubIcon /> GitHub
           </a>
+          <a className="btn btn-quiet" href={brand.contact.youtube} target="_blank" rel="noopener noreferrer">
+            <YoutubeIcon /> YouTube
+          </a>
         </div>
       </div>
-      <div className="container-x pb-10 muted">© {year} {brand.name}</div>
+      <div className="container-x flex flex-col gap-3 pb-10 md:flex-row md:items-center md:justify-between">
+        <div className="muted">
+          © {year} {brand.name} · autoshiftops.com
+        </div>
+        <div className="muted flex flex-wrap gap-x-5 gap-y-1">
+          {ELSEWHERE.map(l => (
+            <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--brand-cyan)]">
+              {l.label}
+            </a>
+          ))}
+        </div>
+      </div>
     </footer>
   );
 }
