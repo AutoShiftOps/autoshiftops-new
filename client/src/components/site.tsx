@@ -120,6 +120,7 @@ const NAV_LINKS = [
   { id: "projects", label: "Projects" },
   { id: "writing", label: "Writing" },
   { id: "about", label: "About" },
+  { id: "cv", label: "CV" },
 ];
 
 export function SiteNav() {
@@ -130,11 +131,11 @@ export function SiteNav() {
         <Link href="/" className="mr-auto flex min-h-[56px] items-center" aria-label={`${brand.name}, home`}>
           <Wordmark />
         </Link>
-        {NAV_LINKS.map((l, i) => (
+        {NAV_LINKS.map(l => (
           <a
             key={l.id}
             href={homeSectionUrl(l.id)}
-            className={`nav-link ${i >= 1 ? "hide-mobile" : ""}`.trim()}
+            className={`nav-link ${l.id === "writing" || l.id === "about" ? "hide-mobile" : ""}`.trim()}
             onClick={e => {
               e.preventDefault();
               go(l.id);

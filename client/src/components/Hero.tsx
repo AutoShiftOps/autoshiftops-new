@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import type { PublicProject } from "@/lib/types";
 import { assetUrl } from "@/lib/paths";
-import { DownloadCvButton, ExternalIcon, GithubIcon, StatusPill } from "./site";
+import { ExternalIcon, GithubIcon, StatusPill } from "./site";
 
 const TAG_TONES = ["", "tone-amber", "tone-magenta"];
 
@@ -11,13 +11,9 @@ const TAG_TONES = ["", "tone-amber", "tone-magenta"];
 export function HeroEditor({
   projects,
   status,
-  cvUrl,
-  cvFileName,
 }: {
   projects: PublicProject[];
   status: StatusKey;
-  cvUrl: string;
-  cvFileName: string;
 }) {
   const featured = projects.filter(p => p.featured);
   const tabs = (featured.length ? featured : projects).slice(0, 3);
@@ -25,7 +21,7 @@ export function HeroEditor({
   const current = tabs[Math.min(index, tabs.length - 1)];
 
   return (
-    <section className="editor glass anim-panel" aria-label="Selected projects and CV" style={{ ["--d" as string]: "0.9s" }}>
+    <section className="editor glass anim-panel" aria-label="Selected projects" style={{ ["--d" as string]: "0.9s" }}>
       <div className="ed">
         <div className="ed-tabs no-scrollbar" role="tablist" aria-label="Projects">
           {tabs.map((p, i) => (
@@ -82,7 +78,6 @@ export function HeroEditor({
               <GithubIcon /> View code
             </a>
           ) : null}
-          <DownloadCvButton url={cvUrl} fileName={cvFileName} className="ed-cta" />
         </div>
       </div>
     </section>
@@ -92,13 +87,9 @@ export function HeroEditor({
 export function Hero({
   projects,
   status,
-  cvUrl,
-  cvFileName,
 }: {
   projects: PublicProject[];
   status: StatusKey;
-  cvUrl: string;
-  cvFileName: string;
 }) {
   const { lineOne, lineTwo } = brand.hero;
   return (
@@ -139,7 +130,7 @@ export function Hero({
           <div className="blob amber" />
           <div className="blob magenta" />
         </div>
-        <HeroEditor projects={projects} status={status} cvUrl={cvUrl} cvFileName={cvFileName} />
+        <HeroEditor projects={projects} status={status} />
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 import { brand, projectTypeLabel } from "@shared/brand.config";
 import { Link, useParams } from "wouter";
-import { DownloadCvButton, ArrowIcon, BackIcon, ExternalIcon, GithubIcon, SiteFooter, SiteNav } from "@/components/site";
+import { ArrowIcon, BackIcon, ExternalIcon, GithubIcon, SiteFooter, SiteNav } from "@/components/site";
 import { useInView, useMetricRun, usePageTitle, useSectionNav } from "@/lib/hooks";
 import { barWidths, improvement, unitJoiner, type Result } from "@/lib/metrics";
 import { getStaticProject } from "@/lib/staticPortfolio";
@@ -192,7 +192,6 @@ export default function ProjectDetail() {
               <div className="glass grid gap-6 p-6 md:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
                 <h2 className="section-title !text-[32px] md:!text-[48px]">Building something similar?</h2>
                 <div className="flex flex-col gap-3 sm:flex-row">
-                  {data ? <DownloadCvButton url={data.cvUrl} fileName={data.cvFileName} /> : null}
                   <a
                     href={homeSectionUrl("call")}
                     className="btn btn-quiet"

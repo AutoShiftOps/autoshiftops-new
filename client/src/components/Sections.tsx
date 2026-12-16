@@ -17,13 +17,10 @@ const TONE_CLASS: Record<string, string> = { cyan: "", amber: "tone-amber", mage
 
 const fmtDay = new Intl.DateTimeFormat(brand.locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
-/* ------------------------------------------------------------ about + CV */
+/* ------------------------------------------------------------ about */
 
-export function AboutSection({ cvUrl, cvFileName, cvUpdatedAt }: { cvUrl: string; cvFileName: string; cvUpdatedAt: string | null }) {
+export function AboutSection() {
   const { ref, inView } = useInView<HTMLDivElement>();
-  const updated = cvUpdatedAt
-    ? new Intl.DateTimeFormat(brand.locale, { month: "long", year: "numeric" }).format(new Date(cvUpdatedAt))
-    : null;
   return (
     <section id="about" className="section scroll-mt-4" aria-labelledby="about-title">
       <div ref={ref} className={`container-x reveal ${inView ? "is-in" : ""}`}>
@@ -55,31 +52,9 @@ export function AboutSection({ cvUrl, cvFileName, cvUpdatedAt }: { cvUrl: string
           </div>
 
           <div className="glass p-6 md:p-8">
-            <div className="grid grid-cols-[96px_1fr] items-center gap-6 sm:grid-cols-[120px_1fr]">
-              <div className="paper" aria-hidden="true">
-                <div className="head">
-                  <b />
-                  <i />
-                </div>
-                <div className="rows">
-                  <span className="k" />
-                  <span />
-                  <span style={{ width: "80%" }} />
-                  <span className="k" />
-                  <span />
-                  <span style={{ width: "66%" }} />
-                  <span />
-                </div>
-              </div>
-              <div className="min-w-0">
-                <div className="mono break-all text-[1.05rem]">{cvFileName}</div>
-                <div className="muted mt-1">
-                  {brand.cv.pages} pages · PDF{updated ? ` · ${updated}` : ""}
-                </div>
-              </div>
-            </div>
-            <DownloadCvButton url={cvUrl} fileName={cvFileName} className="mt-7 w-full" />
-            <div className="hairline my-7" />
+            <div className="eyebrow">career.log</div>
+            <h3 className="display mt-3 text-[1.7rem] md:text-[2rem]">Experience</h3>
+            <div className="hairline my-6" />
             <ol className="flex flex-col gap-5">
               {brand.experience.map(job => (
                 <li key={job.title} className="grid grid-cols-[1fr] gap-1 sm:grid-cols-[110px_1fr] sm:gap-4">
@@ -91,6 +66,43 @@ export function AboutSection({ cvUrl, cvFileName, cvUpdatedAt }: { cvUrl: string
                 </li>
               ))}
             </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------ resume */
+
+export function ResumeSection({ cvUrl, cvFileName, cvUpdatedAt }: { cvUrl: string; cvFileName: string; cvUpdatedAt: string | null }) {
+  const { ref, inView } = useInView<HTMLDivElement>();
+  const updated = cvUpdatedAt
+    ? new Intl.DateTimeFormat(brand.locale, { month: "long", year: "numeric" }).format(new Date(cvUpdatedAt))
+    : null;
+  return (
+    <section id="cv" className="section scroll-mt-4" aria-labelledby="cv-title">
+      <div ref={ref} className={`container-x reveal ${inView ? "is-in" : ""}`}>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-20">
+          <div>
+            <div className="eyebrow">cat resume.pdf</div>
+            <h2 id="cv-title" className="section-title mt-3">Resume</h2>
+            <p className="prose-site mt-6 max-w-[50ch]">
+              A concise overview of my application architecture, AI-powered DevOps, and production operations experience.
+            </p>
+          </div>
+          <div className="glass p-6 md:p-8">
+            <div className="flex items-center gap-5">
+              <div className="glass-soft flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[var(--hairline)] p-3">
+                <img src={assetUrl(brand.logo.mark)} alt="" className="h-full w-full object-contain" />
+              </div>
+              <div className="min-w-0">
+                <div className="font-bold">{brand.name} · Resume PDF</div>
+                <div className="mono mt-2 break-all text-sm">{cvFileName}</div>
+                <div className="muted mt-1">{brand.cv.pages} pages · PDF{updated ? ` · ${updated}` : ""}</div>
+              </div>
+            </div>
+            <DownloadCvButton url={cvUrl} fileName={cvFileName} className="mt-6 w-full" />
           </div>
         </div>
       </div>

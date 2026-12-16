@@ -7,7 +7,7 @@ Static GitHub Pages portfolio (React 19 + Vite + Tailwind 4). The Pages runtime 
 ```
 client/
   src/
-    components/    Hero, Projects, Sections (About/Credentials/Writing/Contact), CallBooking, site (nav/footer/icons)
+    components/    Hero, Projects, Sections (About/Resume/Credentials/Writing/Contact), CallBooking, site (nav/footer/icons)
     pages/         Home, ProjectDetail, NotFound
     lib/           static portfolio snapshot, base-path helpers, hooks, metrics
     site.css       template styles re-themed to the AutoShiftOps palette
@@ -43,7 +43,7 @@ The GitHub Actions workflow runs checks and `pnpm build:static`, sets Vite's bas
 
 **Layout paradigm**: editorial sections with a wide left column and sticky side rail (project detail); hero is a two-column split (framed portrait vs terminal editor).
 
-**Signature elements**: terminal-window frame around the portrait; `$`/`ls ~/...` eyebrow labels above section titles; thin status bar with a pulsing green dot.
+**Signature elements**: terminal-window frame around the portrait; `$`/`ls ~/...` eyebrow labels above section titles; thin status bar with a pulsing green dot. The AutoShiftOps SVG mark appears in navigation and footer, and beside the dedicated Resume download.
 
 **Interaction**: buttons lift slightly, links shift color to signal green, result bars animate into view, the terminal caret blinks (all disabled under `prefers-reduced-motion`).
 
@@ -53,6 +53,6 @@ The GitHub Actions workflow runs checks and `pnpm build:static`, sets Vite's bas
 
 **Brand voice**: short, factual, first-person engineering voice. e.g. "Building something similar?" / "Open to conversations about DevOps consulting…".
 
-**Wordmark**: `sajja▌` mono wordmark with a blinking caret and a pulsing green dot.
+**Wordmark**: AutoShiftOps mark paired with the wordmark; the logo mark is reused in the dedicated Resume panel to make the download placement feel part of the brand.
 
 **Signature color**: signal green #4FD1A5.
