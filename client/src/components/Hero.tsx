@@ -2,6 +2,7 @@ import { brand, type StatusKey } from "@shared/brand.config";
 import { useState } from "react";
 import { Link } from "wouter";
 import type { PublicProject } from "@/lib/types";
+import { assetUrl } from "@/lib/paths";
 import { DownloadCvButton, ExternalIcon, GithubIcon, StatusPill } from "./site";
 
 const TAG_TONES = ["", "tone-amber", "tone-magenta"];
@@ -125,7 +126,7 @@ export function Hero({
             <i />
             <span>sajja@autoshiftops:~</span>
           </div>
-          <img src={brand.portrait.src} alt={brand.portrait.alt} fetchPriority="high" />
+          <img src={assetUrl(brand.portrait.src)} alt={brand.portrait.alt} fetchPriority="high" />
           <div className="frame-tag">
             <span className="dot" aria-hidden="true" />
             13+ yrs in production ops

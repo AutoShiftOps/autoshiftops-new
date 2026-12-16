@@ -8,14 +8,17 @@ A personal developer portfolio for Sudhakar Sajja, remixed from Manus Marketplac
 
 | # | Requirement | Status |
 | --- | --- | --- |
-| 1 | Use the Marketplace template as the base (layout, pages, admin, call booking). | Done |
+| 1 | Use the Marketplace template as the visual and structural base. | Done |
 | 2 | Retransform the content of autoshiftops.com into the template (profile, projects, blog links, CV, certifications, contacts). | Done |
 | 3 | Replace the template's fictional woman portrait with the user's own photo, keeping the template's framed-portrait style. | Done (terminal-window frame) |
-| 4 | Push the code so it can be deployed. | Checkpoint on `origin/main` + Publish |
+| 4 | Push the code so it can be deployed. | Done on `AutoShiftOps/autoshiftops-new` |
+| 5 | Deploy the portfolio as a static GitHub Pages site without changing its core theme or public content. | In progress |
 
 ## Product behavior
 
-The site is a one-page portfolio (plus detail pages) with: hero (portrait + terminal editor), availability status bar, projects (filter by type, detail page with background, what-it-does list, stack, live/repo links), credentials (5 verified certifications), writing (latest blog posts linking to autoshiftops.com/blog), about (bio, skills, CV card), contact (email + social rows) and a 15-minute call booking form backed by the database.
+The Pages site is a static one-page portfolio (plus project detail routes) with: hero (portrait + terminal editor), availability status bar, projects (filter by type, detail page with background, what-it-does list, stack, live/repo links), credentials (5 verified certifications), writing, about (bio, skills, CV card), and email/social contact. Curated project cards are compiled from the portfolio seed data; they are not discovered live from GitHub.
+
+The static Pages version does not include the database-backed call booking flow, visitor call-status pages, or owner `/admin` editor. Contact for a call uses email; content changes are made in source and deployed with an update to `main`.
 
 ## Constraints
 
@@ -24,3 +27,4 @@ The site is a one-page portfolio (plus detail pages) with: hero (portrait + term
 - Results/before-after metrics are optional per project.
 - The CV default is the owner's real resume (`client/public/cv/sudhakar-sajja-resume.pdf`).
 - Time zone America/Toronto; call slots weekdays 10:00–16:30 in Toronto time.
+- GitHub Pages is static-only; the existing full-stack source files may remain in the repo but are not run by the Pages deployment.

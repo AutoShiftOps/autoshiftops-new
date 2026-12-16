@@ -2,14 +2,14 @@
 
 ## Overview
 
-Single web app (React 19 + Vite + Tailwind 4 on the client, Express + tRPC on the server, Drizzle ORM on managed MySQL). Content is split between static brand configuration (`shared/brand.config.ts`), a database (projects, profile, calls) seeded from `server/seed.ts`, and files in `client/public/`.
+Static GitHub Pages portfolio (React 19 + Vite + Tailwind 4). The Pages runtime has no server, database, auth, or runtime API dependency. Public content is compiled at build time from `shared/brand.config.ts` and curated project/profile data in `server/seed.ts`; files are served from `client/public/`.
 
 ```
 client/
   src/
     components/    Hero, Projects, Sections (About/Credentials/Writing/Contact), CallBooking, site (nav/footer/icons)
-    pages/         Home, ProjectDetail, CallStatus, Admin, NotFound
-    lib/           trpc client, hooks, time helpers, metrics
+    pages/         Home, ProjectDetail, NotFound
+    lib/           static portfolio snapshot, base-path helpers, hooks, metrics
     site.css       template styles re-themed to the AutoShiftOps palette
   public/
     images/        sajja-portrait.webp (hero)
@@ -19,18 +19,19 @@ client/
     brand/         mark.svg, PNG favicons
     manus-routes.json
 server/
-  seed.ts          SEED_VERSION 2: real profile + 7 projects
-  bootstrap.ts     migrate + versioned upgrade from template v1 sample data
-  routers.ts       tRPC: portfolio.home/project, calls.*, admin.*
+  seed.ts          Curated public profile + 7 projects used to build the static snapshot
+  routers.ts       Legacy server implementation; not part of the Pages runtime
 shared/
   brand.config.ts  single source of truth for identity, links, theme, fonts
   slots.ts         call-slot time math
 drizzle/schema.ts  users, profile, projects, calls, call_events, site_meta
 ```
 
-## Content flow
+## Static content flow
 
-`shared/brand.config.ts` is read by the Vite `brand-html` plugin at build time, which injects CSS variables (theme, fonts) and document metadata (title, meta). Client components import it directly for static text. Projects and the profile come from the database via tRPC (`portfolio.home`, `portfolio.project`) and are edited in `/admin`; the bootstrap upgrades the seeded template sample data to the owner's real content.
+`shared/brand.config.ts` is read by the Vite `brand-html` plugin at build time, which injects CSS variables (theme, fonts) and document metadata (title, meta). Client components import it directly for static text. `client/src/lib/staticPortfolio.ts` compiles the curated profile and project entries from `server/seed.ts` into the browser bundle, including repository links and project detail copy. This is a build-time snapshot, not live GitHub repository discovery. To change content, edit the source, validate, and push to `main`.
+
+The GitHub Actions workflow runs checks and `pnpm build:static`, sets Vite's base path for the repository Pages URL, writes an SPA fallback for project detail URLs, then publishes `dist/public`. The Pages runtime omits `/admin`, call booking, call-status, and all tRPC/auth providers. The contact section uses email instead of saving call requests.
 
 ## Design
 

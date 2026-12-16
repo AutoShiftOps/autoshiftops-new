@@ -4,7 +4,6 @@ import react from "@vitejs/plugin-react";
 import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
-import { publicPlatformScript } from "./server/_core/publicConfig";
 import { brand } from "./shared/brand.config";
 
 // =============================================================================
@@ -150,25 +149,6 @@ function vitePluginManusDebugCollector(): Plugin {
   };
 }
 
-// Static development and static publishing use the same public-value whitelist
-// as Express. Runtime-only secrets never enter the browser bundle. Express keeps
-// serving this path dynamically when the application server is selected.
-function vitePluginPublicPlatformConfig(): Plugin {
-  return {
-    name: "manus-public-platform-config",
-    configureServer(server) {
-      server.middlewares.use("/api/platform/config.js", (_req, res) => {
-        res.setHeader("Content-Type", "application/javascript");
-        res.setHeader("Cache-Control", "no-store");
-        res.end(publicPlatformScript());
-      });
-    },
-    generateBundle() {
-      this.emitFile({ type: "asset", fileName: "api/platform/config.js", source: publicPlatformScript() });
-    },
-  };
-}
-
 // Fills %BRAND_*% placeholders in client/index.html from shared/brand.config.ts,
 // so the title, description, fonts and icons in the initial HTML follow the config.
 function themeVars() {
@@ -192,6 +172,8 @@ function themeVars() {
 }
 function vitePluginBrandHtml(): Plugin {
   const esc = (v: string) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const basePath = process.env.VITE_BASE_PATH || "/";
+  const asset = (value: string) => value.startsWith("/") ? `${basePath}${value.slice(1)}` : value;
   return {
     name: "brand-html",
     transformIndexHtml(html) {
@@ -200,19 +182,20 @@ function vitePluginBrandHtml(): Plugin {
         .replace(/%BRAND_DESCRIPTION%/g, esc(brand.seo.description))
         .replace(/%BRAND_NAME%/g, esc(brand.name))
         .replace(/%BRAND_FONTS%/g, esc(brand.fonts.googleFontsHref))
-        .replace(/%BRAND_MARK%/g, esc(brand.logo.mark))
-        .replace(/%BRAND_MARK_PNG%/g, esc(brand.logo.markPng))
-        .replace(/%BRAND_FAVICON%/g, esc(brand.logo.favicon))
-        .replace(/%BRAND_APPLE_ICON%/g, esc(brand.logo.appleTouchIcon))
+        .replace(/%BRAND_MARK%/g, esc(asset(brand.logo.mark)))
+        .replace(/%BRAND_MARK_PNG%/g, esc(asset(brand.logo.markPng)))
+        .replace(/%BRAND_FAVICON%/g, esc(asset(brand.logo.favicon)))
+        .replace(/%BRAND_APPLE_ICON%/g, esc(asset(brand.logo.appleTouchIcon)))
         .replace(/%BRAND_THEME_COLOR%/g, esc(brand.theme.bgFrom))
         .replace(/%BRAND_LOCALE%/g, esc(brand.locale.split("-")[0]))
         .replace("%BRAND_THEME_VARS%", themeVars());
     },
   };
 }
-const plugins = [vitePluginBrandHtml(), vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
+const plugins = [vitePluginBrandHtml(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
 
 export default defineConfig({
+  base: process.env.VITE_BASE_PATH || "/",
   plugins,
   resolve: {
     alias: {

@@ -3,7 +3,8 @@ import { Link, useParams } from "wouter";
 import { DownloadCvButton, ArrowIcon, BackIcon, ExternalIcon, GithubIcon, SiteFooter, SiteNav } from "@/components/site";
 import { useInView, useMetricRun, usePageTitle, useSectionNav } from "@/lib/hooks";
 import { barWidths, improvement, unitJoiner, type Result } from "@/lib/metrics";
-import { trpc } from "@/lib/trpc";
+import { getStaticProject } from "@/lib/staticPortfolio";
+import { homeSectionUrl } from "@/lib/paths";
 import NotFound from "./NotFound";
 
 const TAG_TONES = ["", "tone-amber", "tone-magenta"];
@@ -42,14 +43,11 @@ function ResultTile({ result, active, delay }: { result: Result; active: boolean
 export default function ProjectDetail() {
   const { slug = "" } = useParams<{ slug: string }>();
   const go = useSectionNav();
-  const query = trpc.portfolio.project.useQuery({ slug }, { retry: false });
+  const data = getStaticProject(slug);
   const results = useInView<HTMLDivElement>();
-  usePageTitle(query.data ? `${query.data.project.title} — ${brand.name}` : null);
-
-  if (query.error?.data?.code === "NOT_FOUND") return <NotFound />;
-
-  const data = query.data;
   const p = data?.project;
+  usePageTitle(p ? `${p.title} — ${brand.name}` : null);
+  if (!data || !p) return <NotFound />;
 
   return (
     <div className="forest grain min-h-screen overflow-x-clip">
@@ -57,7 +55,7 @@ export default function ProjectDetail() {
       <main>
         <div className="container-x pt-6 lg:pt-10">
           <a
-            href="/#projects"
+            href={homeSectionUrl("projects")}
             className="btn btn-quiet -ml-1"
             onClick={e => {
               e.preventDefault();
@@ -196,14 +194,14 @@ export default function ProjectDetail() {
                 <div className="flex flex-col gap-3 sm:flex-row">
                   {data ? <DownloadCvButton url={data.cvUrl} fileName={data.cvFileName} /> : null}
                   <a
-                    href="/#call"
+                    href={homeSectionUrl("call")}
                     className="btn btn-quiet"
                     onClick={e => {
                       e.preventDefault();
                       go("call");
                     }}
                   >
-                    Book a {brand.calls.durationMinutes}-min call
+                    Email me
                   </a>
                 </div>
               </div>

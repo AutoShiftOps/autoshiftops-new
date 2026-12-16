@@ -1,6 +1,6 @@
 import { brand } from "@shared/brand.config";
 import { useInView } from "@/lib/hooks";
-import { CallBooking } from "./CallBooking";
+import { assetUrl } from "@/lib/paths";
 import {
   ArrowIcon,
   DownloadCvButton,
@@ -121,7 +121,7 @@ export function CredentialsSection() {
                 className="cred-card glass-soft group flex h-full items-center gap-4 p-4 lg:flex-col lg:items-start lg:gap-3 lg:p-5"
                 aria-label={`${c.name} by ${c.issuer} — verify badge`}
               >
-                <img src={c.image} alt="" loading="lazy" className="h-16 w-16 flex-none object-contain lg:h-20 lg:w-20" />
+                  <img src={assetUrl(c.image)} alt="" loading="lazy" className="h-16 w-16 flex-none object-contain lg:h-20 lg:w-20" />
                 <span className="min-w-0">
                   <span className="block font-bold leading-snug">{c.name}</span>
                   <span className="muted mono text-[0.85rem]">{c.issuer}</span>
@@ -226,7 +226,22 @@ export function ContactSection() {
             ))}
           </ul>
         </div>
-        <CallBooking />
+        <div className="glass flex flex-col justify-center gap-6 p-6 md:p-8">
+          <div>
+            <div className="eyebrow">start a conversation</div>
+            <h3 className="display mt-4 text-[2rem] md:text-[2.6rem]">Let’s talk through the challenge.</h3>
+          </div>
+          <p className="leading-relaxed text-[var(--ink-soft)]">
+            Share a little context by email and we can arrange a time to talk. This static portfolio does not collect or store booking requests.
+          </p>
+          <a
+            href={`mailto:${brand.contact.email}?subject=${encodeURIComponent("Portfolio conversation")}`}
+            className="btn btn-amber self-start"
+          >
+            <MailIcon /> Email to arrange a call
+          </a>
+          <p className="muted text-sm">I usually reply within 2–3 business days.</p>
+        </div>
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import { brand, type StatusKey } from "@shared/brand.config";
 import { useState, type SVGProps } from "react";
 import { Link } from "wouter";
 import { useSectionNav } from "@/lib/hooks";
+import { assetUrl, homeSectionUrl } from "@/lib/paths";
 
 /* ------------------------------------------------------------ icons */
 
@@ -81,7 +82,7 @@ export function LetterIcon({ text, className = "" }: { text: string; className?:
 /* ------------------------------------------------------------ brand */
 
 export function Wordmark({ className = "wordmark" }: { className?: string }) {
-  if (brand.logo.wordmark) return <img src={brand.logo.wordmark} alt={brand.name} className={className} />;
+  if (brand.logo.wordmark) return <img src={assetUrl(brand.logo.wordmark)} alt={brand.name} className={className} />;
   return (
     <span className={`wordmark-lockup ${className}`.trim()} aria-label="AutoShiftOps">
       <i className="dot" aria-hidden="true" />
@@ -132,7 +133,7 @@ export function SiteNav() {
         {NAV_LINKS.map((l, i) => (
           <a
             key={l.id}
-            href={`/#${l.id}`}
+            href={homeSectionUrl(l.id)}
             className={`nav-link ${i >= 1 ? "hide-mobile" : ""}`.trim()}
             onClick={e => {
               e.preventDefault();
@@ -201,7 +202,7 @@ export function SiteFooter() {
     <footer className="relative border-t border-[var(--hairline)]">
       <div className="container-x flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-4">
-          <img src={brand.logo.mark} alt="" className="h-12 w-12" />
+          <img src={assetUrl(brand.logo.mark)} alt="" className="h-12 w-12" />
           <div>
             <div className="font-bold">{brand.name}</div>
             <div className="muted">

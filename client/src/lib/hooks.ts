@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import { decimalsOf, formatMetric, parseMetric, barWidths, type Result } from "./metrics";
+import { homeSectionUrl } from "./paths";
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -75,17 +76,17 @@ export function useInView<T extends Element>(options?: IntersectionObserverInit)
 }
 /** Scroll to a section on the home page, navigating there first when needed. */
 export function useSectionNav() {
-  const [location, navigate] = useLocation();
+  const [location] = useLocation();
   return (id: string) => {
     if (location === "/") {
       const el = document.getElementById(id);
       if (el) {
         el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-        history.replaceState(null, "", `/#${id}`);
+        history.replaceState(null, "", homeSectionUrl(id));
         return;
       }
     }
-    navigate(`/#${id}`);
+    window.location.href = homeSectionUrl(id);
   };
 }
 
