@@ -706,10 +706,11 @@
 }
 .hero-portrait .frame img {
   width: 100%;
-  height: 100%;
+  height: calc(100% - 34px);
+  margin-top: 34px;
   display: block;
-  object-fit: cover;
-  object-position: 50% 18%;
+  object-fit: contain;
+  object-position: 50% 50%;
 }
 .hero-portrait .frame::after {
   content: "";
