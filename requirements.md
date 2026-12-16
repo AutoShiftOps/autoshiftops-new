@@ -14,10 +14,12 @@ A personal developer portfolio for Sudhakar Sajja, remixed from Manus Marketplac
 | 4 | Push the code so it can be deployed. | Done on `AutoShiftOps/autoshiftops-new` |
 | 5 | Deploy the portfolio as a static GitHub Pages site without changing its core theme or public content. | Done |
 | 6 | Place the CV download in its own clearly labeled section; do not repeat CV links in the hero, About section, project cards, or project-detail actions. Use the existing logo where it complements the dedicated CV section. | Done |
+| 7 | Show a concise, accurate summary of the resume directly above the download button. | Done |
+| 8 | Make the AutoShiftOps logo visibly recognizable in the site header, in addition to the dedicated Resume panel. | Done |
 
 ## Product behavior
 
-The Pages site is a static one-page portfolio (plus project detail routes) with: hero (portrait + terminal editor), availability status bar, projects (filter by type, detail page with background, what-it-does list, stack, live/repo links), credentials (5 verified certifications), writing, about (bio, skills, experience), a dedicated Resume section, and email/social contact. Curated project cards are compiled from the portfolio seed data; they are not discovered live from GitHub.
+The Pages site is a static one-page portfolio (plus project detail routes) with: hero (portrait + terminal editor), availability status bar, projects (filter by type, detail page with background, what-it-does list, stack, live/repo links), credentials (5 verified certifications), writing, about (bio, skills, experience), and a dedicated Resume section with a branded PDF card, concise professional summary, and download button, followed by email/social contact. Curated project cards are compiled from the portfolio seed data; they are not discovered live from GitHub.
 
 The static Pages version does not include the database-backed call booking flow, visitor call-status pages, or owner `/admin` editor. Contact for a call uses email; content changes are made in source and deployed with an update to `main`.
 

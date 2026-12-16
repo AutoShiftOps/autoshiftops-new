@@ -102,7 +102,13 @@ export function ResumeSection({ cvUrl, cvFileName, cvUpdatedAt }: { cvUrl: strin
                 <div className="muted mt-1">{brand.cv.pages} pages · PDF{updated ? ` · ${updated}` : ""}</div>
               </div>
             </div>
-            <DownloadCvButton url={cvUrl} fileName={cvFileName} className="mt-6 w-full" />
+            <div className="glass-soft mt-6 rounded-2xl border border-[var(--hairline)] p-4 md:p-5">
+              <div className="mono text-xs text-[var(--brand-cyan)]">Resume highlights</div>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-soft)]">
+                Tech Lead with 13+ years in DevOps and cloud automation, leading a six-person team across AWS/GCP migrations and AI-enabled operations. Built Jenkins/Ansible tooling that cut manual Oracle patching effort by 50%.
+              </p>
+            </div>
+            <DownloadCvButton url={cvUrl} fileName={cvFileName} className="mt-4 w-full" />
           </div>
         </div>
       </div>

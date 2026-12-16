@@ -36,7 +36,7 @@
   background: var(--hairline);
 }
 .site-nav .wordmark {
-  height: 24px;
+  height: 30px;
   width: auto;
   display: block;
 }
@@ -944,10 +944,14 @@
   line-height: 1;
 }
 .wordmark-lockup .brand-mark {
-  width: 1.2em;
-  height: 1.2em;
+  width: 1.45em;
+  height: 1.45em;
   flex: none;
-  border-radius: 0.25em;
+  border: 1px solid rgba(79, 209, 165, 0.68);
+  border-radius: 0.32em;
+  outline: 1px solid rgba(79, 209, 165, 0.3);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(79, 209, 165, 0.08);
 }
 .wordmark-lockup .caret {
   display: inline-block;
