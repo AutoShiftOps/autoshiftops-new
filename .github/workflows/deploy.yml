@@ -34,6 +34,14 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Set up Ruby for the migrated Markdown blog
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+      - name: Install Jekyll and pagination plugin
+        run: |
+          gem install jekyll --version 4.4.1
+          gem install jekyll-paginate-v2
       - name: Check and test
         run: pnpm check && pnpm test
       - name: Select Pages base path
@@ -45,6 +53,20 @@ jobs:
           fi
       - name: Build static portfolio
         run: pnpm build:static
+      - name: Build all migrated Markdown posts and paginated archive
+        run: |
+          post_count=$(find blog-source/_posts -maxdepth 1 -type f -name '*.md' | wc -l)
+          test "$post_count" -eq 68
+          jekyll build --source blog-source --destination blog-built
+          article_count=$(find blog-built/blog -type f -name index.html | grep -Ec '/[0-9]{4}/[0-9]{2}/[0-9]{2}/' || true)
+          archive_page_count=$(find blog-built/blog -path '*/page/*/index.html' -type f | wc -l)
+          test "$article_count" -eq 68
+          test "$archive_page_count" -eq 5
+          test -f blog-built/blog/index.html
+          test -f blog-built/blog/page/6/index.html
+          mkdir -p dist/public/blog dist/public/assets/images/posts
+          cp -a blog-built/blog/. dist/public/blog/
+          cp -a blog-source/assets/images/posts/. dist/public/assets/images/posts/
       - name: Add SPA fallback for project detail URLs
         run: |
           cp dist/public/index.html dist/public/404.html

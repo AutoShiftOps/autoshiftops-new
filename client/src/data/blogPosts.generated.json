@@ -1,0 +1,546 @@
+[
+  {
+    "title": "🧠 CPU-Only LLM Inference Explained: Quantization, GGUF, and llama.cpp",
+    "date": "2025-12-28T00:00:00.000Z",
+    "dateLabel": "Dec 28, 2025",
+    "category": "DevOps / AI",
+    "summary": "A comprehensive guide to running large language models (LLMs) entirely on CPU hardware using quantization techniques and efficient runtimes like llama.cpp.",
+    "href": "/blog/2025/12/28/cpu-only-llm-inference-explained/"
+  },
+  {
+    "title": "🤖 Best Practices for Developing AI Agents",
+    "date": "2025-12-27T00:00:00.000Z",
+    "dateLabel": "Dec 27, 2025",
+    "category": "DevOps / AI",
+    "summary": "A comprehensive guide to best practices for developing robust, reliable AI agents with code examples and patterns.",
+    "href": "/blog/2025/12/27/best-practices-for-developing-ai-agents/"
+  },
+  {
+    "title": "↔️New Relic to ServiceNow Incident Automation(Lab Guide)",
+    "date": "2025-12-22T00:00:00.000Z",
+    "dateLabel": "Dec 22, 2025",
+    "category": "New Relic / SeriveNow",
+    "summary": "A comprehensive guide to Integrate New Relic Incidents into ServiceNow.",
+    "href": "/blog/2025/12/22/new-relic-to-service-now-incident-automation/"
+  },
+  {
+    "title": "🚀 Building an AI Incident Copilot: How I Automated the First 15 Minutes of Every Production Incident",
+    "date": "2025-11-29T00:00:00.000Z",
+    "dateLabel": "Nov 29, 2025",
+    "category": "DevOps / AI",
+    "summary": "A practical DevOps tool you can run over SSH in minutes (journalctl, docker logs, or plain files)",
+    "href": "/blog/2025/11/29/ai-incident-copilot/"
+  },
+  {
+    "title": "🚀 Building an AI-Powered Stock Trading Bot in Python",
+    "date": "2025-11-20T00:00:00.000Z",
+    "dateLabel": "Nov 20, 2025",
+    "category": "DevOps / AI",
+    "summary": "A comprehensive guide to building AI agents for stock trading using Python, LSTM models, and backtesting.",
+    "href": "/blog/2025/11/20/Building-ai-agents-using-python-for-stocktrade/"
+  },
+  {
+    "title": "🔧 Designing an Alert Decision Layer (with a Working CLI in Python)",
+    "date": "2025-07-26T00:00:00.000Z",
+    "dateLabel": "Jul 26, 2025",
+    "category": "Monitoring / Alerting",
+    "summary": "Build a Python CLI for designing and managing an alert decision layer that intelligently routes and handles alerts.",
+    "href": "/blog/2025/07/26/alert-decision-layer-cli-python/"
+  },
+  {
+    "title": "🔧 Self-Healing Containers: Bash Script for Docker Auto-Recovery",
+    "date": "2025-07-20T00:00:00.000Z",
+    "dateLabel": "Jul 20, 2025",
+    "category": "Docker / Linux",
+    "summary": "Build a bash watchdog that monitors Docker container health, auto-restarts unhealthy ones, and integrates with systemd and cgroups for production reliability.",
+    "href": "/blog/2025/07/20/self-healing-containers-docker-bash/"
+  },
+  {
+    "title": "🔧 The Container Troubleshooting Playbook: OOMs, CPU Spikes, and Network Timeouts",
+    "date": "2025-07-19T00:00:00.000Z",
+    "dateLabel": "Jul 19, 2025",
+    "category": "Docker / Linux",
+    "summary": "When a containerized service is misbehaving, you need fast answers. This playbook walks through practical commands and mental models to quickly identify and mitigate OOMs, CPU spikes, and network timeouts using Docker an",
+    "href": "/blog/2025/07/19/container-troubleshooting-playbook-docker-linux/"
+  },
+  {
+    "title": "📊 Docker Monitoring Without a Platform: docker stats + cgroups (DevOps Field Guide)",
+    "date": "2025-07-13T00:00:00.000Z",
+    "dateLabel": "Jul 13, 2025",
+    "category": "Docker / Linux",
+    "summary": "Learn container monitoring from the terminal: docker stats, docker inspect, logs, and how cgroups/namespaces explain CPU/memory/I/O behavior.",
+    "href": "/blog/2025/07/13/docker-monitoring-without-a-platform-docker-stats-cgroups/"
+  },
+  {
+    "title": "🔧 Incident Response Runbook Template for DevOps (Alert → Mitigation → Comms)",
+    "date": "2025-07-12T00:00:00.000Z",
+    "dateLabel": "Jul 12, 2025",
+    "category": "Automation / Linux",
+    "summary": "A ready to use incident response runbook template with severity levels, comms cadence, and Linux triage commands to reduce MTTR.",
+    "href": "/blog/2025/07/12/incident-response-runbook-template-devops/"
+  },
+  {
+    "title": "📊 Linux Monitoring & Alerting: Command-Line Mastery for DevOps",
+    "date": "2025-07-06T00:00:00.000Z",
+    "dateLabel": "Jul 6, 2025",
+    "category": "Automation / Linux",
+    "summary": "A comprehensive guide Linux Monitoring & Alerting.",
+    "href": "/blog/2025/07/06/Linux-Monitoring-and-Alerting/"
+  },
+  {
+    "title": "🚀 Advanced Bash Scripting for DevOps Automation",
+    "date": "2025-07-05T00:00:00.000Z",
+    "dateLabel": "Jul 5, 2025",
+    "category": "Automation / Linux",
+    "summary": "A comprehensive guide for bash scripting commands essential for Devops Automation.",
+    "href": "/blog/2025/07/05/Advanced-bash-scripting/"
+  },
+  {
+    "title": "🚦 Feature Flag Management in Continuous Delivery",
+    "date": "2025-06-29T00:00:00.000Z",
+    "dateLabel": "Jun 29, 2025",
+    "category": "DevOps / CI/CD",
+    "summary": "Learn how to implement feature flag management in CI/CD pipelines to enable controlled rollouts, canary releases, and safer deployments in production.",
+    "href": "/blog/2025/06/29/Feature%20Flag%20Management%20in%20Continuous%20Delivery/"
+  },
+  {
+    "title": "📦 Multi-Cloud CI/CD Pipelines: Challenges and Solutions",
+    "date": "2025-06-28T00:00:00.000Z",
+    "dateLabel": "Jun 28, 2025",
+    "category": "DevOps / CI/CD",
+    "summary": "Explore best practices for building CI/CD pipelines across multiple cloud providers, addressing challenges, and implementing robust solutions for hybrid cloud environments.",
+    "href": "/blog/2025/06/28/Multi-Cloud%20CICD%20Pipelines%20Challenges%20and%20Solutions/"
+  },
+  {
+    "title": "🔗 Infrastructure as Code Testing Strategies: Terraform & Pulumi",
+    "date": "2025-06-22T00:00:00.000Z",
+    "dateLabel": "Jun 22, 2025",
+    "category": "DevOps / IaC",
+    "summary": "Learn how to implement robust testing strategies for Infrastructure as Code using Terraform and Pulumi to ensure reliable, secure, and maintainable infrastructure deployments.",
+    "href": "/blog/2025/06/22/Infrastructure%20as%20Code%20Testing%20Strategies/"
+  },
+  {
+    "title": "🤖 AI-Driven Incident Response in DevOps",
+    "date": "2025-06-21T00:00:00.000Z",
+    "dateLabel": "Jun 21, 2025",
+    "category": "DevOps / AI",
+    "summary": "Leverage AI for automated incident response in DevOps pipelines to detect, analyze, and remediate issues faster with actionable insights and predictive analysis.",
+    "href": "/blog/2025/06/21/AI-Driven%20Incident%20Response%20in%20DevOps/"
+  },
+  {
+    "title": "🛡️ Chaos Engineering in Production: Building Resilient Systems",
+    "date": "2025-06-15T00:00:00.000Z",
+    "dateLabel": "Jun 15, 2025",
+    "category": "DevOps / Chaos Engineering",
+    "summary": "Learn how to implement chaos engineering in production systems to build resilient and fault-tolerant architectures using practical workflows, tools, and best practices.",
+    "href": "/blog/2025/06/15/Chaos%20Engineering%20in%20Production/"
+  },
+  {
+    "title": "🔍 Observability-Driven DevOps: Metrics, Logs & Traces",
+    "date": "2025-06-14T00:00:00.000Z",
+    "dateLabel": "Jun 14, 2025",
+    "category": "DevOps / Observability",
+    "summary": "Implement observability-driven DevOps pipelines with metrics, logs, and distributed traces to improve reliability, troubleshooting, and performance monitoring.",
+    "href": "/blog/2025/06/14/Observability-Driven%20DevOps/"
+  },
+  {
+    "title": "🔹 Blue-Green Deployment Strategies in Kubernetes",
+    "date": "2025-06-08T00:00:00.000Z",
+    "dateLabel": "Jun 8, 2025",
+    "category": "DevOps / CI/CD",
+    "summary": "Learn how to implement Blue-Green deployment strategies in Kubernetes, with detailed workflows, architecture diagrams, automation scripts, and real-world use cases.",
+    "href": "/blog/2025/06/08/Blue-Green%20Deployment%20Strategies%20in%20Kubernetes/"
+  },
+  {
+    "title": "🚀 The Future of DevOps: Autonomous Pipelines by 2030",
+    "date": "2025-06-07T00:00:00.000Z",
+    "dateLabel": "Jun 7, 2025",
+    "category": "DevOps / Automation",
+    "summary": "Discover how AI-driven autonomous pipelines will reshape DevOps by 2030, including architecture, workflows, predictive automation, self-healing deployments, and real-world implementation examples.",
+    "href": "/blog/2025/06/07/The%20Future%20of%20DevOps%20Autonomous%20Pipelines%20by%202030/"
+  },
+  {
+    "title": "🤖 ChatGPT Integration in DevOps",
+    "date": "2025-06-01T00:00:00.000Z",
+    "dateLabel": "Jun 1, 2025",
+    "category": "DevOps / AI",
+    "summary": "Leverage ChatGPT for automating DevOps workflows, generating scripts, and improving troubleshooting and documentation.",
+    "href": "/blog/2025/06/01/ChatGPT%20Integration%20in%20DevOps/"
+  },
+  {
+    "title": "👁️ Observability in DevOps",
+    "date": "2025-05-31T00:00:00.000Z",
+    "dateLabel": "May 31, 2025",
+    "category": "DevOps / Monitoring",
+    "summary": "Implement observability in DevOps to monitor metrics, logs, and traces for faster troubleshooting and proactive issue resolution.",
+    "href": "/blog/2025/05/31/Observability%20in%20DevOps/"
+  },
+  {
+    "title": "🌿 GitOps for DevOps Automation",
+    "date": "2025-05-25T00:00:00.000Z",
+    "dateLabel": "May 25, 2025",
+    "category": "DevOps / Automation",
+    "summary": "Implement GitOps for fully automated infrastructure and application deployments using Git as the single source of truth.",
+    "href": "/blog/2025/05/25/GitOps%20for%20DevOps%20Automation/"
+  },
+  {
+    "title": "💰 Cloud Cost Optimization in DevOps",
+    "date": "2025-05-24T00:00:00.000Z",
+    "dateLabel": "May 24, 2025",
+    "category": "DevOps / Cloud",
+    "summary": "Optimize cloud costs in DevOps pipelines using monitoring, automation, and best practices to reduce wastage and improve ROI.",
+    "href": "/blog/2025/05/24/Cloud%20Cost%20Optimization%20in%20DevOps/"
+  },
+  {
+    "title": "💬 ChatOps for DevOps Teams",
+    "date": "2025-05-18T00:00:00.000Z",
+    "dateLabel": "May 18, 2025",
+    "category": "DevOps / Automation",
+    "summary": "Use ChatOps to integrate DevOps tools into chat platforms, enabling collaboration, automation, and faster incident response.",
+    "href": "/blog/2025/05/18/ChatOps%20for%20DevOps%20Teams/"
+  },
+  {
+    "title": "🔗 End-to-End DevOps Automation",
+    "date": "2025-05-17T00:00:00.000Z",
+    "dateLabel": "May 17, 2025",
+    "category": "DevOps / Automation",
+    "summary": "Implement end-to-end DevOps automation covering code, CI/CD, infrastructure, testing, monitoring, and security for seamless delivery.",
+    "href": "/blog/2025/05/17/End-to-End%20DevOps%20Automation/"
+  },
+  {
+    "title": "🤖 AI-Powered DevOps Insights",
+    "date": "2025-05-11T00:00:00.000Z",
+    "dateLabel": "May 11, 2025",
+    "category": "DevOps / AI",
+    "summary": "Leverage AI-powered DevOps insights to predict failures, optimize pipelines, and automate anomaly detection for smarter operations.",
+    "href": "/blog/2025/05/11/AI-Powered%20DevOps%20Insights/"
+  },
+  {
+    "title": "🚀 Progressive Delivery Techniques",
+    "date": "2025-05-10T00:00:00.000Z",
+    "dateLabel": "May 10, 2025",
+    "category": "DevOps / CI/CD",
+    "summary": "Implement progressive delivery techniques like canary releases and feature flags to reduce risk and improve deployment quality.",
+    "href": "/blog/2025/05/10/Progressive%20Delivery%20Techniques/"
+  },
+  {
+    "title": "🔒 Container Security Best Practices",
+    "date": "2025-05-04T00:00:00.000Z",
+    "dateLabel": "May 4, 2025",
+    "category": "DevOps / Security",
+    "summary": "Secure containers in DevOps pipelines by following best practices, scanning images, and managing vulnerabilities effectively.",
+    "href": "/blog/2025/05/04/Container%20Security%20Best%20Practices/"
+  },
+  {
+    "title": "📝 Log Aggregation & Analysis in DevOps",
+    "date": "2025-05-03T00:00:00.000Z",
+    "dateLabel": "May 3, 2025",
+    "category": "DevOps / Monitoring",
+    "summary": "Implement log aggregation and analysis to centralize logs, detect anomalies, and improve troubleshooting in DevOps pipelines.",
+    "href": "/blog/2025/05/03/Log%20Aggregation%20%26%20Analysis/"
+  },
+  {
+    "title": "🔐 DevSecOps Integration",
+    "date": "2025-04-27T00:00:00.000Z",
+    "dateLabel": "Apr 27, 2025",
+    "category": "DevOps / Security",
+    "summary": "Integrate security into DevOps pipelines using DevSecOps practices to detect vulnerabilities early and maintain compliance.",
+    "href": "/blog/2025/04/27/DevSecOps%20Integration/"
+  },
+  {
+    "title": "⚡ CI/CD for Microservices",
+    "date": "2025-04-26T00:00:00.000Z",
+    "dateLabel": "Apr 26, 2025",
+    "category": "DevOps / CI/CD",
+    "summary": "Implement CI/CD pipelines tailored for microservices architectures to ensure fast, reliable, and independent service deployments.",
+    "href": "/blog/2025/04/26/CICD%20for%20Microservices/"
+  },
+  {
+    "title": "⚙️ Kubernetes Operators Explained",
+    "date": "2025-04-20T00:00:00.000Z",
+    "dateLabel": "Apr 20, 2025",
+    "category": "DevOps / Kubernetes",
+    "summary": "Learn how Kubernetes Operators simplify complex application management by automating operational tasks using Custom Resources.",
+    "href": "/blog/2025/04/20/Kubernetes%20Operators%20Explained/"
+  },
+  {
+    "title": "💾 Automated Backup & Disaster Recovery",
+    "date": "2025-04-19T00:00:00.000Z",
+    "dateLabel": "Apr 19, 2025",
+    "category": "DevOps / Cloud",
+    "summary": "Implement automated backup and disaster recovery strategies to ensure data safety, business continuity, and operational resilience.",
+    "href": "/blog/2025/04/19/Automated%20Backup%20%26%20Disaster%20Recovery/"
+  },
+  {
+    "title": "📊 DevOps Metrics & KPIs",
+    "date": "2025-04-13T00:00:00.000Z",
+    "dateLabel": "Apr 13, 2025",
+    "category": "DevOps / Monitoring",
+    "summary": "Track and analyze DevOps metrics and KPIs to improve deployment efficiency, system reliability, and team productivity.",
+    "href": "/blog/2025/04/13/DevOps%20Metrics%20%26%20KPIs/"
+  },
+  {
+    "title": "🛡️ Site Reliability Engineering (SRE) Practices",
+    "date": "2025-04-12T00:00:00.000Z",
+    "dateLabel": "Apr 12, 2025",
+    "category": "DevOps / Reliability",
+    "summary": "Implement SRE practices to improve reliability, manage SLAs, and maintain scalable and highly available systems.",
+    "href": "/blog/2025/04/12/Site%20Reliability%20Engineering%20(SRE)%20Practices/"
+  },
+  {
+    "title": "🚨 Incident Management Automation in DevOps",
+    "date": "2025-04-06T00:00:00.000Z",
+    "dateLabel": "Apr 6, 2025",
+    "category": "DevOps / Monitoring",
+    "summary": "Automate incident detection, alerting, and response in DevOps pipelines to reduce downtime and improve operational efficiency.",
+    "href": "/blog/2025/04/06/Incident%20Management%20Automation/"
+  },
+  {
+    "title": "🚩 Feature Flags in DevOps",
+    "date": "2025-04-05T00:00:00.000Z",
+    "dateLabel": "Apr 5, 2025",
+    "category": "DevOps / CI/CD",
+    "summary": "Use feature flags to deploy code safely, control feature rollout, and test in production without downtime.",
+    "href": "/blog/2025/04/05/Feature%20Flags%20in%20DevOps/"
+  },
+  {
+    "title": "💾 Continuous Database Deployment",
+    "date": "2025-03-30T00:00:00.000Z",
+    "dateLabel": "Mar 30, 2025",
+    "category": "DevOps / Database",
+    "summary": "Implement continuous database deployment for automated, version-controlled schema and data updates in DevOps pipelines.",
+    "href": "/blog/2025/03/30/Continuous%20Database%20Deployment/"
+  },
+  {
+    "title": "📦 Advanced Helm Charts for Kubernetes",
+    "date": "2025-03-29T00:00:00.000Z",
+    "dateLabel": "Mar 29, 2025",
+    "category": "DevOps / Kubernetes",
+    "summary": "Master advanced Helm charts for Kubernetes to manage complex deployments, templating, and environment-specific configurations.",
+    "href": "/blog/2025/03/29/Advanced%20Helm%20Charts%20for%20Kubernetes/"
+  },
+  {
+    "title": "🔍 Observability with OpenTelemetry",
+    "date": "2025-03-22T00:00:00.000Z",
+    "dateLabel": "Mar 22, 2025",
+    "category": "DevOps / Monitoring",
+    "summary": "Implement observability using OpenTelemetry to collect metrics, traces, and logs for end-to-end monitoring in DevOps pipelines.",
+    "href": "/blog/2025/03/22/Observability%20with%20OpenTelemetry/"
+  },
+  {
+    "title": "🚦 Advanced Jenkins Pipelines for CI/CD",
+    "date": "2025-03-16T00:00:00.000Z",
+    "dateLabel": "Mar 16, 2025",
+    "category": "DevOps / CI/CD",
+    "summary": "Build advanced Jenkins pipelines with declarative and scripted approaches to optimize CI/CD workflows for DevOps teams.",
+    "href": "/blog/2025/03/16/Advanced%20Jenkins%20Pipelines/"
+  },
+  {
+    "title": "🛠️ Infrastructure as Code with Terraform",
+    "date": "2025-03-15T00:00:00.000Z",
+    "dateLabel": "Mar 15, 2025",
+    "category": "DevOps / Infrastructure",
+    "summary": "Learn how to manage cloud infrastructure declaratively with Terraform, enabling reproducible, version-controlled, and automated deployments.",
+    "href": "/blog/2025/03/15/Infrastructure%20as%20Code%20(IaC)%20with%20Terraform/"
+  },
+  {
+    "title": "💰 DevOps Cost Optimization Strategies",
+    "date": "2025-03-09T00:00:00.000Z",
+    "dateLabel": "Mar 9, 2025",
+    "category": "DevOps / Cloud",
+    "summary": "Optimize DevOps costs using best practices in resource management, automation, and cloud utilization to maximize ROI.",
+    "href": "/blog/2025/03/09/DevOps%20Cost%20Optimization/"
+  },
+  {
+    "title": "☁️ Multi-Cloud Deployment Best Practices",
+    "date": "2025-03-08T00:00:00.000Z",
+    "dateLabel": "Mar 8, 2025",
+    "category": "DevOps / Cloud",
+    "summary": "Deploy applications across multiple cloud providers with best practices for reliability, scalability, and cost optimization.",
+    "href": "/blog/2025/03/08/Multi-Cloud%20Deployment%20Best%20Practices/"
+  },
+  {
+    "title": "☁️ Serverless CI/CD Pipelines",
+    "date": "2025-03-02T00:00:00.000Z",
+    "dateLabel": "Mar 2, 2025",
+    "category": "DevOps / CI/CD",
+    "summary": "Learn how to build serverless CI/CD pipelines for faster, scalable, and cost-efficient application delivery.",
+    "href": "/blog/2025/03/02/Serverless%20CICD%20Pipelines/"
+  },
+  {
+    "title": "💥 Chaos Engineering in DevOps",
+    "date": "2025-03-01T00:00:00.000Z",
+    "dateLabel": "Mar 1, 2025",
+    "category": "DevOps / Reliability",
+    "summary": "Implement Chaos Engineering practices to test system resilience and improve reliability in DevOps environments.",
+    "href": "/blog/2025/03/01/Chaos%20Engineering%20in%20DevOps/"
+  },
+  {
+    "title": "📈 Auto-Scaling Strategies in DevOps",
+    "date": "2025-02-23T00:00:00.000Z",
+    "dateLabel": "Feb 23, 2025",
+    "category": "DevOps / Cloud",
+    "summary": "Implement auto-scaling strategies in cloud and container environments to handle traffic spikes and optimize resource usage.",
+    "href": "/blog/2025/02/23/Auto-Scaling%20Strategies/"
+  },
+  {
+    "title": "🌿 GitOps for Modern DevOps",
+    "date": "2025-02-22T00:00:00.000Z",
+    "dateLabel": "Feb 22, 2025",
+    "category": "DevOps / CI/CD",
+    "summary": "Implement GitOps to manage infrastructure and applications declaratively through Git, ensuring consistency, traceability, and automation.",
+    "href": "/blog/2025/02/22/GitOps%20for%20Modern%20DevOps/"
+  },
+  {
+    "title": "🦊 Canary Deployment for Progressive Releases",
+    "date": "2025-02-16T00:00:00.000Z",
+    "dateLabel": "Feb 16, 2025",
+    "category": "DevOps / Deployment",
+    "summary": "Learn how Canary Deployment enables gradual release of new versions to minimize risk and monitor performance in production.",
+    "href": "/blog/2025/02/16/Canary%20Deployment%20for%20Progressive%20Releases/"
+  },
+  {
+    "title": "🔵🔴 Blue-Green Deployment in Production",
+    "date": "2025-02-15T00:00:00.000Z",
+    "dateLabel": "Feb 15, 2025",
+    "category": "DevOps / Deployment",
+    "summary": "Implement Blue-Green Deployment strategies for zero-downtime updates and safer production releases.",
+    "href": "/blog/2025/02/15/Blue-Green%20Deployment%20in%20Production/"
+  },
+  {
+    "title": "📚 Log Aggregation and Analysis with ELK Stack",
+    "date": "2025-02-09T00:00:00.000Z",
+    "dateLabel": "Feb 9, 2025",
+    "category": "DevOps / Monitoring",
+    "summary": "Learn how to implement centralized log aggregation and analysis using the ELK stack (Elasticsearch, Logstash, Kibana) to monitor and troubleshoot applications efficiently.",
+    "href": "/blog/2025/02/09/Log%20Aggregation%20and%20Analysis%20with%20ELK%20Stack/"
+  },
+  {
+    "title": "🛡️ Continuous Security in DevOps (DevSecOps)",
+    "date": "2025-02-08T00:00:00.000Z",
+    "dateLabel": "Feb 8, 2025",
+    "category": "DevOps / Security",
+    "summary": "Learn how to integrate continuous security practices into DevOps pipelines using DevSecOps principles for safer deployments.",
+    "href": "/blog/2025/02/08/Continuous%20Security%20in%20DevOps%20(DevSecOps)/"
+  },
+  {
+    "title": "🤖 AI-Driven Observability for DevOps",
+    "date": "2025-02-02T00:00:00.000Z",
+    "dateLabel": "Feb 2, 2025",
+    "category": "DevOps / AI",
+    "summary": "Use AI-driven observability to detect anomalies, predict incidents, and optimize DevOps workflows for faster response and higher uptime.",
+    "href": "/blog/2025/02/02/ai-driven-observability-for-devops/"
+  },
+  {
+    "title": "⚡ Advanced CI/CD with Multi-Stage Pipelines",
+    "date": "2025-02-01T00:00:00.000Z",
+    "dateLabel": "Feb 1, 2025",
+    "category": "DevOps / CI/CD",
+    "summary": "Implement advanced CI/CD with multi-stage pipelines to improve testing, deployment, and rollback capabilities in DevOps workflows.",
+    "href": "/blog/2025/02/01/advanced-cicd-with-multi-stage-pipelines/"
+  },
+  {
+    "title": "🔑 Secrets Management in DevOps Pipelines",
+    "date": "2025-01-26T00:00:00.000Z",
+    "dateLabel": "Jan 26, 2025",
+    "category": "DevOps / Security",
+    "summary": "Learn best practices for securely managing secrets in DevOps pipelines, including passwords, API keys, and tokens.",
+    "href": "/blog/2025/01/26/secrets-management-in-devops-pipelines/"
+  },
+  {
+    "title": "☸️ Kubernetes Deployment Strategies",
+    "date": "2025-01-25T00:00:00.000Z",
+    "dateLabel": "Jan 25, 2025",
+    "category": "DevOps / Kubernetes",
+    "summary": "Learn effective Kubernetes deployment strategies to achieve zero-downtime updates, scalability, and high availability.",
+    "href": "/blog/2025/01/25/kubernetes-deployment-strategies/"
+  },
+  {
+    "title": "🐳 Containerization Best Practices with Docker",
+    "date": "2025-01-19T00:00:00.000Z",
+    "dateLabel": "Jan 19, 2025",
+    "category": "DevOps / Containers",
+    "summary": "Master Docker containerization for DevOps workflows with best practices to improve application deployment, scalability, and maintainability.",
+    "href": "/blog/2025/01/19/containerization-best-practices-with-docker/"
+  },
+  {
+    "title": "📊 Monitoring and Observability with Prometheus & Grafana",
+    "date": "2025-01-18T00:00:00.000Z",
+    "dateLabel": "Jan 18, 2025",
+    "category": "DevOps / Monitoring",
+    "summary": "Learn how to implement monitoring and observability in DevOps pipelines using Prometheus and Grafana for actionable insights.",
+    "href": "/blog/2025/01/18/monitoring-and-observability-with-prometheus-grafana/"
+  },
+  {
+    "title": "🌐 Infrastructure as Code (IaC) with Terraform",
+    "date": "2025-01-12T00:00:00.000Z",
+    "dateLabel": "Jan 12, 2025",
+    "category": "DevOps / Cloud",
+    "summary": "Learn how to implement Infrastructure as Code (IaC) using Terraform for automated, scalable, and consistent cloud environments.",
+    "href": "/blog/2025/01/12/infrastructure-as-code-with-terraform/"
+  },
+  {
+    "title": "🧪 Automated Testing Strategies in DevOps",
+    "date": "2025-01-11T00:00:00.000Z",
+    "dateLabel": "Jan 11, 2025",
+    "category": "DevOps / CI/CD",
+    "summary": "Learn how to implement automated testing strategies in DevOps pipelines to improve software quality and reduce deployment failures.",
+    "href": "/blog/2025/01/11/automated-testing-strategies-in-devops/"
+  },
+  {
+    "title": "🏗️ Building CI/CD Pipelines with GitHub Actions",
+    "date": "2025-01-05T00:00:00.000Z",
+    "dateLabel": "Jan 5, 2025",
+    "category": "DevOps / CI/CD",
+    "summary": "Step-by-step guide for building robust CI/CD pipelines using GitHub Actions to automate testing, deployment, and monitoring.",
+    "href": "/blog/2025/01/05/building-cicd-pipelines-with-github-actions/"
+  },
+  {
+    "title": "🚀 Getting Started with GitHub Automation",
+    "date": "2025-01-04T00:00:00.000Z",
+    "dateLabel": "Jan 4, 2025",
+    "category": "DevOps / GitHub Automation",
+    "summary": "Supercharge your workflow with GitHub Automation: A beginner's guide to smarter, faster development.",
+    "href": "/blog/2025/01/04/getting-started-with-github-automation/"
+  },
+  {
+    "title": "🚀 DevOps Automation Breakthroughs (2025)",
+    "date": "2025-01-01T00:00:00.000Z",
+    "dateLabel": "Jan 1, 2025",
+    "category": "DevOps / CI/CD",
+    "summary": "Guide for building robust CI/CD pipelines using automation.",
+    "href": "/blog/2025/01/01/devops-automation-tools/"
+  },
+  {
+    "title": "Kafka Offsets, Explained With Real Examples",
+    "date": "2024-11-14T14:00:00.000Z",
+    "dateLabel": "Nov 14, 2024",
+    "category": "data engineering / kafka",
+    "summary": "What a Kafka offset actually is, why it's the difference between a consumer that recovers cleanly and one that drops or duplicates messages, and how to track offsets yourself in Python.",
+    "href": "/blog/2024/11/14/kafka-offsets-explained-with-real-examples/"
+  },
+  {
+    "title": "🚀 On-prem Hadoop to AWS EMR Migration Strategies",
+    "date": "2024-10-26T00:00:00.000Z",
+    "dateLabel": "Oct 26, 2024",
+    "category": "DevOps / Cloud Migration",
+    "summary": "A comprehensive guide to migrating on-premises Hadoop clusters to Amazon EMR - covering planning, execution, and validation phases.",
+    "href": "/blog/2024/10/26/onprem-hadoop-to-aws-emr-migration/"
+  },
+  {
+    "title": "🚀 Earning with Affiliate Tools: Turn Your Recommendations into Revenue",
+    "date": "2024-10-22T00:00:00.000Z",
+    "dateLabel": "Oct 22, 2024",
+    "category": "DevOps / affiliate marketing",
+    "summary": "Step-by-step guide for earning with affiliate marketing using essential tools and strategies.",
+    "href": "/blog/2024/10/22/earning-with-affiliate-tools/"
+  },
+  {
+    "title": "Streaming IoT Data in Real Time: EMQX, Kafka, and MongoDB",
+    "date": "2023-11-13T14:00:00.000Z",
+    "dateLabel": "Nov 13, 2023",
+    "category": "data engineering / kafka",
+    "summary": "A hands-on walkthrough of moving IoT sensor data from an MQTT broker into Kafka and finally into MongoDB, with the actual publisher, subscriber, and consumer code.",
+    "href": "/blog/2023/11/13/emqx-kafka-mongodb-real-time-iot-pipeline/"
+  }
+]

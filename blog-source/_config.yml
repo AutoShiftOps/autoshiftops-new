@@ -1,0 +1,29 @@
+title: AutoShiftOps
+url: "https://autoshiftops.com"
+baseurl: ""
+permalink: /blog/:year/:month/:day/:title/
+markdown: kramdown
+collections:
+  posts:
+    output: true
+    permalink: /blog/:year/:month/:day/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      render_with_liquid: false
+plugins:
+  - jekyll-paginate-v2
+pagination:
+  enabled: true
+  collection: posts
+  per_page: 12
+  permalink: page/:num/
+  sort_field: date
+  sort_reverse: true
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
