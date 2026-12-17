@@ -2,3 +2,28 @@
 layout: default
 ---
 <main class="shell"><article class="post"><a class="back back-top" href="/blog/">← All articles</a><div class="eyebrow">AUTOSHIFTOPS / ARTICLE</div><h1>{{ page.title | escape }}</h1><div class="meta">{{ page.date | date: "%B %-d, %Y" }}{% if page.categories.size > 0 %} · {{ page.categories | join: " / " }}{% endif %}</div><div class="post-content">{{ content }}</div><a class="back" href="/blog/">← Back to all posts</a></article></main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const content = document.querySelector(".post-content");
+  if (!content) return;
+  content.querySelectorAll("p").forEach(paragraph => {
+    const marker = paragraph.textContent.trim();
+    const rawOpen = "{" + "%" + " raw " + "%" + "}";
+    const rawClose = "{" + "%" + " endraw " + "%" + "}";
+    if (marker === rawOpen || marker === rawClose) paragraph.remove();
+  });
+  content.querySelectorAll("pre code.language-mermaid").forEach(code => {
+    const pre = code.closest("pre");
+    if (!pre) return;
+    const diagram = document.createElement("pre");
+    diagram.className = "mermaid";
+    diagram.textContent = code.textContent || "";
+    pre.replaceWith(diagram);
+  });
+  if (!window.mermaid) return;
+  window.mermaid.initialize({ startOnLoad: false, theme: "dark", securityLevel: "strict", flowchart: { useMaxWidth: true } });
+  const diagrams = [...content.querySelectorAll(".mermaid")];
+  if (diagrams.length) await window.mermaid.run({ nodes: diagrams, suppressErrors: true });
+});
+</script>

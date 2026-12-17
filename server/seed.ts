@@ -125,7 +125,7 @@ export const seedProjects: InsertProject[] = [
     sortOrder: 3,
   },
   {
-    slug: "groundly",
+    slug: "tekharyn",
     title: "Tekharyn",
     tabLabel: "Tekharyn",
     type: "live",
@@ -145,7 +145,7 @@ export const seedProjects: InsertProject[] = [
     process: [],
     results: [],
     stack: ["AI", "Web app", "Research"],
-    coverImage: cover("groundly"),
+    coverImage: cover("tekharyn"),
     repoUrl: "https://github.com/AutoShiftOps/groundly-app",
     liveUrl: "https://groundly.autoshiftops.com/",
     featured: false,

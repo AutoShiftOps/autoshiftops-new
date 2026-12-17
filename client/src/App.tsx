@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { useEffect } from "react";
-import { Route, Router, Switch, useLocation } from "wouter";
+import { Redirect, Route, Router, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -24,6 +24,9 @@ function Routes() {
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/blog" component={BlogArchive} />
+        <Route path="/work/groundly">
+          <Redirect to="/work/tekharyn" replace />
+        </Route>
         <Route path="/work/:slug" component={ProjectDetail} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
