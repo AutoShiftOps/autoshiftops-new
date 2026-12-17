@@ -79,7 +79,7 @@ export default function ProjectDetail() {
                 <span className="tag tone-amber">{p.year}</span>
                 {p.client ? <span className="tag tone-magenta">{p.client}</span> : null}
               </div>
-              <h1 className="display mt-6 max-w-[18ch] text-[40px] md:text-[64px] lg:text-[84px]">{p.title}</h1>
+              <h1 className="display mt-6 max-w-[18ch] text-[40px] md:text-[64px] lg:text-[72px]">{p.title}</h1>
               <p className="mt-6 max-w-[60ch] text-[1.2rem] leading-relaxed text-[var(--ink-soft)] lg:text-[1.35rem]">{p.summary}</p>
             </header>
 

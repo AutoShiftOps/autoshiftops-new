@@ -31,7 +31,7 @@ drizzle/schema.ts  users, profile, projects, calls, call_events, site_meta
 
 `shared/brand.config.ts` is read by the Vite `brand-html` plugin at build time, which injects CSS variables (theme, fonts) and document metadata (title, meta). Client components import it directly for static text. `client/src/lib/staticPortfolio.ts` compiles the curated profile and project entries from `server/seed.ts` into the browser bundle, including repository links and project detail copy. This is a build-time snapshot, not live GitHub repository discovery. To change content, edit the source, validate, and push to `main`.
 
-The GitHub Actions workflow runs checks and `pnpm build:static`, sets Vite's base path for the repository Pages URL, writes an SPA fallback for project detail URLs, then publishes `dist/public`. The Pages runtime omits `/admin`, call booking, call-status, and all tRPC/auth providers. The contact section uses email instead of saving call requests.
+The homepage sequence is hero/status note, credentials, projects, writing, about, resume, then contact; the five verified credential cards are a compact early trust signal. The current writing archive is AutoShiftOps Tech Digest, and `client/public/blog/index.html` redirects the legacy `/blog/` path there. The GitHub Actions workflow runs checks and `pnpm build:static`, sets Vite's base path for the repository Pages URL, writes an SPA fallback for project detail URLs, then publishes `dist/public`. The Pages runtime omits `/admin`, call booking, call-status, and all tRPC/auth providers. The contact section uses email instead of saving call requests and retains the external writing-platform links.
 
 ## Design
 
@@ -47,7 +47,7 @@ The GitHub Actions workflow runs checks and `pnpm build:static`, sets Vite's bas
 
 **Interaction**: buttons lift slightly, links shift color to signal green, result bars animate into view, the terminal caret blinks (all disabled under `prefers-reduced-motion`).
 
-**Typography**: Space Grotesk (display), Inter (body), JetBrains Mono (labels, numbers).
+**Typography**: Space Grotesk (display), Inter (body), JetBrains Mono (labels, numbers). Desktop display sizing is fluid and restrained (hero capped near 72px; section titles 42–56px) with tighter section rhythm; editor tags and actions use separate responsive grid columns and tags may wrap.
 
 **Brand essence**: "DevOps engineer's toolbox, shown as a terminal." Curious, pragmatic, precise.
 

@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { Hero } from "@/components/Hero";
 import { ProjectsSection } from "@/components/Projects";
 import { AboutSection, ContactSection, CredentialsSection, ResumeSection, WritingSection } from "@/components/Sections";
-import { SiteFooter, SiteNav, StatusBar, StatusPill } from "@/components/site";
+import { SiteFooter, SiteNav, StatusBar } from "@/components/site";
 import { usePageTitle } from "@/lib/hooks";
 import { staticProfile, staticProjects } from "@/lib/staticPortfolio";
 
@@ -26,15 +26,15 @@ export default function Home() {
       <main>
         <Hero projects={staticProjects} status={status} />
         {staticProfile.statusNote ? (
-          <div className="container-x mt-4 lg:mt-10">
-            <p className="glass-soft flex flex-col items-start gap-3 px-5 py-4 text-[1.05rem] sm:flex-row sm:items-center sm:gap-5 md:px-7 md:py-5">
-              <StatusPill status={status} className="shrink-0" />
+          <div className="container-x mt-4 lg:mt-4">
+            <p className="glass-soft flex items-start gap-3 px-4 py-3 text-sm text-[var(--ink-soft)] sm:items-center">
+              <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--brand-cyan)] sm:mt-0" aria-hidden="true" />
               <span>{staticProfile.statusNote}</span>
             </p>
           </div>
         ) : null}
-        <ProjectsSection projects={staticProjects} />
         <CredentialsSection />
+        <ProjectsSection projects={staticProjects} />
         <WritingSection />
         <AboutSection />
         <ResumeSection cvUrl={staticProfile.cvUrl} cvFileName={staticProfile.cvFileName} cvUpdatedAt={staticProfile.cvUpdatedAt} />

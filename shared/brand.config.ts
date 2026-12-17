@@ -79,7 +79,7 @@ export const brand = {
     {
       name: "Professional ML Engineer",
       issuer: "Google Cloud",
-      image: "/certs/gcp-professional-ml-engineer.png",
+      image: "/certs/gcp-professional-ml-engineer-trimmed.png",
       url: "https://www.credly.com/badges/49cc5a2f-7c2b-4706-b8fe-c5a2614c9f97/public_url",
     },
     {
@@ -102,49 +102,49 @@ export const brand = {
     },
   ],
 
-  /** Latest articles, newest first. All posts: https://autoshiftops.com/blog/ */
+  /** Curated writing highlights; unmatched legacy articles have no direct destination. */
   writing: {
-    allUrl: "https://autoshiftops.com/blog/",
-    allLabel: "60+ posts on autoshiftops.com/blog",
+    allUrl: "https://sajjas.substack.com/",
+    allLabel: "More on AutoShiftOps Tech Digest",
     posts: [
       {
         title: "CPU-Only LLM Inference Explained: Quantization, GGUF, and llama.cpp",
-        href: "https://autoshiftops.com/blog/2025/12/28/cpu-only-llm-inference-explained/",
+        href: null,
         date: "2025-12-28",
         minutes: 3,
         tag: "AI",
       },
       {
         title: "Best Practices for Developing AI Agents",
-        href: "https://autoshiftops.com/blog/2025/12/27/best-practices-for-developing-ai-agents/",
+        href: null,
         date: "2025-12-27",
         minutes: 9,
         tag: "AI",
       },
       {
         title: "New Relic to ServiceNow Incident Automation (Lab Guide)",
-        href: "https://autoshiftops.com/blog/2025/12/22/new-relic-to-service-now-incident-automation/",
+        href: null,
         date: "2025-12-22",
         minutes: 5,
         tag: "Incident Response",
       },
       {
         title: "Building an AI Incident Copilot: Automating the First 15 Minutes of a Production Incident",
-        href: "https://autoshiftops.com/blog/2025/11/29/ai-incident-copilot/",
+        href: "https://dev.to/autoshiftops/building-an-ai-incident-copilot-how-i-automated-the-first-15-minutes-of-every-production-incident-1cbm",
         date: "2025-11-29",
         minutes: 1,
         tag: "Incident Response",
       },
       {
         title: "Building an AI-Powered Stock Trading Bot in Python",
-        href: "https://autoshiftops.com/blog/2025/11/20/Building-ai-agents-using-python-for-stocktrade/",
+        href: "https://sajjas.substack.com/p/building-an-ai-powered-stock-trading",
         date: "2025-11-20",
         minutes: 2,
         tag: "AI",
       },
       {
         title: "Designing an Alert Decision Layer (with a Working CLI in Python)",
-        href: "https://autoshiftops.com/blog/2025/07/26/alert-decision-layer-cli-python/",
+        href: "https://sajjas.substack.com/p/designing-an-alert-decision-layer",
         date: "2025-07-26",
         minutes: 6,
         tag: "SRE",

@@ -123,27 +123,30 @@ export function CredentialsSection() {
   return (
     <section id="credentials" className="section scroll-mt-4" aria-labelledby="credentials-title">
       <div ref={ref} className={`container-x reveal ${inView ? "is-in" : ""}`}>
-        <div className="flex flex-col gap-3">
-          <div className="eyebrow">ls ~/credentials</div>
-          <h2 id="credentials-title" className="section-title">
-            Credentials
-          </h2>
+        <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+          <div>
+            <div className="eyebrow">ls ~/credentials</div>
+            <h2 id="credentials-title" className="section-title credential-title">
+              Credentials
+            </h2>
+          </div>
+          <p className="muted hidden max-w-[32ch] text-sm md:block">Verified cloud, architecture, and AI credentials.</p>
         </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-5">
+        <ul className="credential-grid mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {brand.credentials.map(c => (
             <li key={c.name}>
               <a
                 href={c.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cred-card glass-soft group flex h-full items-center gap-4 p-4 lg:flex-col lg:items-start lg:gap-3 lg:p-5"
+                className="cred-card glass-soft group flex h-full min-h-[108px] items-center gap-3 p-3 sm:p-4"
                 aria-label={`${c.name} by ${c.issuer} — verify badge`}
               >
-                  <img src={assetUrl(c.image)} alt="" loading="lazy" className="h-16 w-16 flex-none object-contain lg:h-20 lg:w-20" />
+                <img src={assetUrl(c.image)} alt="" loading="lazy" className="h-16 w-16 flex-none object-contain xl:h-20 xl:w-20" />
                 <span className="min-w-0">
-                  <span className="block font-bold leading-snug">{c.name}</span>
-                  <span className="muted mono text-[0.85rem]">{c.issuer}</span>
-                  <span className="mt-2 flex items-center gap-1.5 text-[0.85rem] font-semibold text-[var(--brand-cyan)]">
+                  <span className="block text-[0.9rem] font-bold leading-snug">{c.name}</span>
+                  <span className="muted mono mt-1 block text-[0.78rem]">{c.issuer}</span>
+                  <span className="mt-2 flex items-center gap-1.5 text-[0.78rem] font-semibold text-[var(--brand-cyan)]">
                     <VerifiedIcon className="h-4 w-4" /> Verify badge
                   </span>
                 </span>
@@ -175,25 +178,34 @@ export function WritingSection() {
           </a>
         </div>
         <ol className="mt-10 divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
-          {brand.writing.posts.map(post => (
-            <li key={post.href}>
-              <a
-                href={post.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="post-row group grid grid-cols-[minmax(0,1fr)] gap-1 px-1 py-5 md:grid-cols-[130px_minmax(0,1fr)_auto] md:items-baseline md:gap-6"
-              >
+          {brand.writing.posts.map(post => {
+            const rowLayout = "grid grid-cols-[minmax(0,1fr)] gap-1 px-1 py-5 md:grid-cols-[130px_minmax(0,1fr)_auto] md:items-baseline md:gap-6";
+            const content = (
+              <>
                 <span className="mono muted text-[0.9rem]">{fmtDay.format(new Date(`${post.date}T12:00:00Z`))}</span>
                 <span className="flex min-w-0 flex-col gap-1">
                   <span className="text-[1.15rem] font-bold leading-snug transition-colors group-hover:text-[var(--brand-cyan)]">{post.title}</span>
                   <span className="mono muted text-[0.85rem]">{post.tag} · {post.minutes} min read</span>
                 </span>
-                <span className="hidden text-[var(--brand-ink-muted)] transition-colors group-hover:text-[var(--brand-cyan)] md:block" aria-hidden="true">
-                  <ArrowIcon className="h-5 w-5" />
-                </span>
-              </a>
-            </li>
-          ))}
+                {post.href ? (
+                  <span className="hidden text-[var(--brand-ink-muted)] transition-colors group-hover:text-[var(--brand-cyan)] md:block" aria-hidden="true">
+                    <ArrowIcon className="h-5 w-5" />
+                  </span>
+                ) : null}
+              </>
+            );
+            return (
+              <li key={post.title}>
+                {post.href ? (
+                  <a href={post.href} target="_blank" rel="noopener noreferrer" className={`post-row group ${rowLayout}`}>
+                    {content}
+                  </a>
+                ) : (
+                  <div className={rowLayout}>{content}</div>
+                )}
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>
