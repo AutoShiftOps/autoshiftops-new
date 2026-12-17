@@ -64,8 +64,10 @@ jobs:
           test "$archive_page_count" -eq 5
           test -f blog-built/blog/index.html
           test -f blog-built/blog/page/6/index.html
+          test -f blog-built/assets/blog-archive.js
           mkdir -p dist/public/blog dist/public/assets/images/posts
           cp -a blog-built/blog/. dist/public/blog/
+          cp blog-built/assets/blog-archive.js dist/public/assets/blog-archive.js
           cp -a blog-source/assets/images/posts/. dist/public/assets/images/posts/
       - name: Add SPA fallback for project detail URLs
         run: |

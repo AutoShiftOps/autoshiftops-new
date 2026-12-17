@@ -15,6 +15,11 @@ const posts = files.map(file => {
   if (!match) throw new Error(`Missing YAML front matter: ${file}`);
   const [frontMatter, body] = match.slice(1);
   const field = name => frontMatter.match(new RegExp(`^${name}:\\s*(.*)$`, "m"))?.[1]?.trim() ?? "";
+  const listField = name => {
+    const value = field(name);
+    const list = value.match(/^\[([^\]]*)\]$/)?.[1];
+    return (list ?? value).split(",").map(item => unquote(item)).filter(Boolean);
+  };
   const dateValue = unquote(field("date")) || file.slice(0, 10);
   const date = new Date(dateValue);
   if (Number.isNaN(date.getTime())) throw new Error(`Invalid date in ${file}: ${dateValue}`);
@@ -24,14 +29,16 @@ const posts = files.map(file => {
     summary = body.split(/\n\s*\n/).map(part => part.trim()).find(part => part && !part.startsWith("#") && !part.startsWith("---") && !part.startsWith("![")) ?? "";
   }
   summary = summary.replace(/[`*_>#]/g, "").replace(/\s+/g, " ").trim().slice(0, 220);
-  const categories = frontMatter.match(/^categories:\s*\[([^\]]*)\]/m)?.[1]
-    ?.split(",").map(value => unquote(value)).filter(Boolean) ?? [];
+  const categories = listField("categories");
+  const tags = listField("tags");
   const slug = file.replace(/^\d{4}-\d{2}-\d{2}-/, "").replace(/\.md$/, "");
   return {
     title,
     date: date.toISOString(),
     dateLabel: new Intl.DateTimeFormat("en-CA", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(date),
     category: categories.slice(0, 2).join(" / ") || "AutoShiftOps",
+    categories,
+    tags,
     summary,
     href: `/blog/${date.getUTCFullYear()}/${String(date.getUTCMonth() + 1).padStart(2, "0")}/${String(date.getUTCDate()).padStart(2, "0")}/${encodeURIComponent(slug)}/`,
   };
