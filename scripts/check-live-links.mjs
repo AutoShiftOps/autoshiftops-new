@@ -29,10 +29,18 @@ function normalizeTarget(raw, pageUrl) {
 
 function linksFromHtml(html, pageUrl) {
   const links = [];
-  const pattern = /\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'`=<>]+))/gi;
-  for (const match of html.matchAll(pattern)) {
-    const target = normalizeTarget(match[1] ?? match[2] ?? match[3] ?? "", pageUrl);
-    if (target) links.push(target);
+  const tags = /<(a|area|link|img|script|iframe|source|video|audio|form)\b([^>]*)>/gi;
+  for (const tag of html.matchAll(tags)) {
+    const tagName = tag[1].toLowerCase();
+    const attributes = tag[2];
+    const rel = attributes.match(/\brel\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'`=<>]+))/i);
+    const relValue = (rel?.[1] ?? rel?.[2] ?? rel?.[3] ?? "").toLowerCase().split(/\s+/);
+    if (tagName === "link" && (relValue.includes("preconnect") || relValue.includes("dns-prefetch"))) continue;
+    const attrs = /\b(?:href|src|action|poster)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'`=<>]+))/gi;
+    for (const match of attributes.matchAll(attrs)) {
+      const target = normalizeTarget(match[1] ?? match[2] ?? match[3] ?? "", pageUrl);
+      if (target) links.push(target);
+    }
   }
   return links;
 }
