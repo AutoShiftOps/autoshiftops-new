@@ -1,6 +1,6 @@
 import { brand, projectTypeLabel } from "@shared/brand.config";
 import { Link, useParams } from "wouter";
-import { ArrowIcon, BackIcon, ExternalIcon, GithubIcon, SiteFooter, SiteNav } from "@/components/site";
+import { ArrowIcon, BackIcon, BackToTop, ExternalIcon, GithubIcon, SiteFooter, SiteNav } from "@/components/site";
 import { useInView, useMetricRun, usePageTitle, useSectionNav } from "@/lib/hooks";
 import { barWidths, improvement, unitJoiner, type Result } from "@/lib/metrics";
 import { getStaticProject } from "@/lib/staticPortfolio";
@@ -227,6 +227,7 @@ export default function ProjectDetail() {
         )}
       </main>
       <SiteFooter />
+      <BackToTop />
     </div>
   );
 }

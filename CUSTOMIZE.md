@@ -50,7 +50,7 @@ The default CV is `client/public/cv/sudhakar-sajja-resume.pdf` (2 pages). In `/a
 
 ## 5. Projects
 
-Seven projects are seeded: QueryTuner, SPXray, firstsignal, QuizOps, Groundly, alertdecider and AuditHub (in progress). Each has a summary, "Why it exists" background, "What it does" list, stack, live link and/or repo link. The template's before/after "Results" numbers are optional: the result boxes only appear when you add results in `/admin` → Projects.
+Seven projects are seeded: QueryTuner, SPXray, firstsignal, QuizOps, Tekharyn, alertdecider and AuditHub (in progress). Each has a summary, "Why it exists" background, "What it does" list, stack, live link and/or repo link. The template's before/after "Results" numbers are optional: the result boxes only appear when you add results in `/admin` → Projects.
 
 ## 6. Admin
 

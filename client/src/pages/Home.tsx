@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { Hero } from "@/components/Hero";
 import { ProjectsSection } from "@/components/Projects";
 import { AboutSection, ContactSection, CredentialsSection, ResumeSection, WritingSection } from "@/components/Sections";
-import { SiteFooter, SiteNav, StatusBar } from "@/components/site";
+import { BackToTop, SiteFooter, SiteNav, StatusBar } from "@/components/site";
 import { usePageTitle } from "@/lib/hooks";
 import { staticProfile, staticProjects } from "@/lib/staticPortfolio";
 
@@ -26,7 +26,7 @@ export default function Home() {
       <main>
         <Hero projects={staticProjects} status={status} />
         {staticProfile.statusNote ? (
-          <div className="container-x mt-4 lg:mt-4">
+          <div className="container-x mt-0 pt-8 lg:pt-8">
             <p className="glass-soft flex items-start gap-3 px-4 py-3 text-sm text-[var(--ink-soft)] sm:items-center">
               <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--brand-cyan)] sm:mt-0" aria-hidden="true" />
               <span>{staticProfile.statusNote}</span>
@@ -41,6 +41,7 @@ export default function Home() {
         <ContactSection />
       </main>
       <SiteFooter />
+      <BackToTop />
     </div>
   );
 }

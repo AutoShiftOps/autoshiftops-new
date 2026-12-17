@@ -139,14 +139,14 @@ export function CredentialsSection() {
                 href={c.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cred-card glass-soft group flex h-full min-h-[108px] items-center gap-3 p-3 sm:p-4"
+                className="cred-card glass-soft group flex h-full min-h-[100px] items-center gap-2 p-2.5 sm:gap-2.5 sm:p-3"
                 aria-label={`${c.name} by ${c.issuer} — verify badge`}
               >
-                <img src={assetUrl(c.image)} alt="" loading="lazy" className="h-16 w-16 flex-none object-contain xl:h-20 xl:w-20" />
+                <img src={assetUrl(c.image)} alt="" loading="lazy" className="h-14 w-14 flex-none object-contain" />
                 <span className="min-w-0">
-                  <span className="block text-[0.9rem] font-bold leading-snug">{c.name}</span>
-                  <span className="muted mono mt-1 block text-[0.78rem]">{c.issuer}</span>
-                  <span className="mt-2 flex items-center gap-1.5 text-[0.78rem] font-semibold text-[var(--brand-cyan)]">
+                  <span className="block text-[0.8rem] font-bold leading-snug sm:text-[0.84rem]">{c.name}</span>
+                  <span className="muted mono mt-1 block text-[0.72rem]">{c.issuer}</span>
+                  <span className="mt-1.5 flex items-center gap-1 text-[0.72rem] font-semibold text-[var(--brand-cyan)]">
                     <VerifiedIcon className="h-4 w-4" /> Verify badge
                   </span>
                 </span>
@@ -166,16 +166,27 @@ export function WritingSection() {
   return (
     <section id="writing" className="section scroll-mt-4" aria-labelledby="writing-title">
       <div ref={ref} className={`container-x reveal ${inView ? "is-in" : ""}`}>
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="eyebrow">tail -f ~/blog</div>
             <h2 id="writing-title" className="section-title mt-3">
               Writing
             </h2>
           </div>
-          <a href={brand.writing.allUrl} target="_blank" rel="noopener noreferrer" className="btn btn-quiet self-start lg:self-auto">
-            {brand.writing.allLabel} <ExternalIcon />
-          </a>
+          <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+            <span className="mono muted mr-1 text-xs">Also on</span>
+            {[
+              { label: "DEV.to", href: brand.contact.devto },
+              { label: "Substack", href: brand.contact.substack },
+            ].map(source => (
+              <a key={source.label} href={source.href} target="_blank" rel="noopener noreferrer" className="btn btn-quiet !min-h-10 !px-3 !text-sm">
+                {source.label} <ExternalIcon />
+              </a>
+            ))}
+            <a href={brand.writing.allUrl} target="_blank" rel="noopener noreferrer" className="btn btn-cyan !min-h-10 !px-3 !text-sm">
+              {brand.writing.allLabel} <ExternalIcon />
+            </a>
+          </div>
         </div>
         <ol className="mt-10 divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
           {brand.writing.posts.map(post => {

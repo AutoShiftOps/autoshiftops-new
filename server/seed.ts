@@ -126,8 +126,8 @@ export const seedProjects: InsertProject[] = [
   },
   {
     slug: "groundly",
-    title: "Groundly",
-    tabLabel: "Groundly",
+    title: "Tekharyn",
+    tabLabel: "Tekharyn",
     type: "live",
     client: "Live product",
     year: 2025,
@@ -135,7 +135,7 @@ export const seedProjects: InsertProject[] = [
     summary:
       "AI business analysis with cited sources — PESTEL, SWOT, market sizing and a Business Model Canvas grounded in real data, not guesses.",
     background:
-      "Business analysis with an LLM is fast and often made up. Groundly keeps every claim tied to a source, so a PESTEL, SWOT, market-sizing or Business Model Canvas output can be checked rather than trusted.",
+      "Business analysis with an LLM is fast and often made up. Tekharyn keeps every claim tied to a source, so a PESTEL, SWOT, market-sizing or Business Model Canvas output can be checked rather than trusted.",
     roleDetail: "I built the analysis framework, the citation layer and the web app.",
     changes: [
       "Four analysis frameworks: PESTEL, SWOT, market sizing and Business Model Canvas",

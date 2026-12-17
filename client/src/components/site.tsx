@@ -1,5 +1,5 @@
 import { brand, type StatusKey } from "@shared/brand.config";
-import type { SVGProps } from "react";
+import { useEffect, useState, type SVGProps } from "react";
 import { Link } from "wouter";
 import { useSectionNav } from "@/lib/hooks";
 import { assetUrl, homeSectionUrl } from "@/lib/paths";
@@ -50,6 +50,32 @@ export const BackIcon = (p: IconProps) => (
     <path d="M19 12H5m6 6-6-6 6-6" />
   </svg>
 );
+
+export function BackToTop() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY > 420);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  if (!visible) return null;
+  return (
+    <button
+      type="button"
+      className="back-to-top"
+      aria-label="Back to top"
+      title="Back to top"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 19V5m-6 6 6-6 6 6" />
+      </svg>
+      <span>Top</span>
+    </button>
+  );
+}
 
 export const ExternalIcon = (p: IconProps) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}>

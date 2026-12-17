@@ -1191,3 +1191,48 @@
     font-size: max(16px, calc(var(--u) * 18));
   }
 }
+
+
+/* User refinements: more breathing room, smaller desktop scale, and a fixed return-to-top control. */
+@media (min-width: 1280px) {
+  :root { --s: min(calc(100vw / 1600), 0.94px); }
+  .hero { height: calc(var(--s) * 710); }
+  .hero-title { left: calc(var(--s) * 540); top: calc(var(--s) * 32); font-size: calc(var(--s) * 72); letter-spacing: calc(var(--s) * -3.6); }
+  .hero-meta { left: calc(var(--s) * 544); top: calc(var(--s) * 190); font-size: max(16px, calc(var(--s) * 19)); }
+  .hero-portrait { left: calc(var(--s) * 54); top: calc(var(--s) * 26); }
+  .hero-portrait .frame { width: calc(var(--s) * 410); }
+  .hero-panel { left: calc(var(--s) * 540); top: calc(var(--s) * 232); width: calc(var(--s) * 980); height: calc(var(--s) * 448); }
+  .syntax-light { height: calc(var(--s) * 430); }
+  .syntax-light .blob { filter: blur(calc(var(--s) * 48)); }
+}
+@media (min-width: 1024px) {
+  .section { padding-top: 68px; padding-bottom: 68px; }
+  .section-title { font-size: clamp(38px, 3vw, 48px); }
+}
+.hero-meta .sep { background: var(--brand-blue, #4F8DFD); }
+#credentials.section { padding-top: 24px; padding-bottom: 24px; }
+#credentials .credential-title { font-size: clamp(32px, 2.6vw, 42px); }
+#credentials .credential-grid { margin-top: 16px; }
+#credentials .cred-card { min-height: 100px; }
+
+.back-to-top {
+  position: fixed;
+  z-index: 50;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid color-mix(in srgb, var(--brand-cyan) 40%, var(--hairline));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  color: var(--brand-ink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(12px);
+  font: 600 0.82rem var(--font-code);
+  cursor: pointer;
+}
+.back-to-top:hover { border-color: var(--brand-cyan); color: var(--brand-cyan); }
+.back-to-top svg { width: 18px; height: 18px; }
