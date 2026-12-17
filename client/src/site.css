@@ -1061,8 +1061,8 @@
     font-size: max(16px, calc(var(--s) * 17));
   }
   .site-nav .nav-pill {
-    min-height: max(48px, calc(var(--s) * 48));
-    padding-inline: calc(var(--s) * 22);
+    min-height: max(44px, calc(var(--s) * 46));
+    padding-inline: calc(var(--s) * 20);
   }
   .hero {
     height: calc(var(--s) * 710);
@@ -1070,7 +1070,7 @@
   .hero-title {
     left: calc(var(--s) * 540);
     top: calc(var(--s) * 32);
-    font-size: calc(var(--s) * 72);
+    font-size: calc(var(--s) * 66);
     letter-spacing: calc(var(--s) * -3.6);
     line-height: 1.06;
   }
@@ -1110,7 +1110,7 @@
     padding-bottom: 88px;
   }
   .section-title {
-    font-size: clamp(42px, 3.4vw, 56px);
+    font-size: clamp(36px, 2.8vw, 46px);
   }
 }
 

@@ -104,8 +104,8 @@ export const brand = {
 
   /** Curated writing highlights; unmatched legacy articles have no direct destination. */
   writing: {
-    allUrl: "https://sajjas.substack.com/",
-    allLabel: "More on AutoShiftOps Tech Digest",
+    allUrl: "https://autoshiftops.com/blog/",
+    allLabel: "Visit AutoShiftOps Blog",
     posts: [
       {
         title: "CPU-Only LLM Inference Explained: Quantization, GGUF, and llama.cpp",

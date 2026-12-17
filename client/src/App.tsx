@@ -6,6 +6,7 @@ import { Route, Router, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import BlogArchive from "./pages/BlogArchive";
 import ProjectDetail from "./pages/ProjectDetail";
 
 function ScrollToTop() {
@@ -22,6 +23,7 @@ function Routes() {
       <ScrollToTop />
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/blog" component={BlogArchive} />
         <Route path="/work/:slug" component={ProjectDetail} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
