@@ -1,7 +1,7 @@
 import { brand, projectTypeLabel } from "@shared/brand.config";
 import { Link, useParams } from "wouter";
 import { ArrowIcon, BackIcon, BackToTop, ExternalIcon, GithubIcon, SiteFooter, SiteNav } from "@/components/site";
-import { useInView, useMetricRun, usePageTitle, useSectionNav } from "@/lib/hooks";
+import { useInView, useMetricRun, usePageMetadata, useSectionNav } from "@/lib/hooks";
 import { barWidths, improvement, unitJoiner, type Result } from "@/lib/metrics";
 import { getStaticProject } from "@/lib/staticPortfolio";
 import { homeSectionUrl } from "@/lib/paths";
@@ -46,7 +46,14 @@ export default function ProjectDetail() {
   const data = getStaticProject(slug);
   const results = useInView<HTMLDivElement>();
   const p = data?.project;
-  usePageTitle(p ? `${p.title} — ${brand.name}` : null);
+  usePageMetadata(p ? {
+    title: `${p.title} — ${brand.seo.siteName}`,
+    description: p.summary,
+    canonical: new URL(`/work/${p.slug}/`, brand.seo.canonicalUrl).href,
+    image: new URL(p.coverImage, brand.seo.canonicalUrl).href,
+    imageAlt: `${p.title} project preview`,
+    type: "website",
+  } : null);
   if (!data || !p) return <NotFound />;
 
   return (

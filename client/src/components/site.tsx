@@ -210,7 +210,6 @@ const ELSEWHERE = [
   { label: "Medium", href: brand.contact.medium },
   { label: "DZone", href: brand.contact.dzone },
   { label: "Substack", href: brand.contact.substack },
-  { label: "Patreon", href: brand.contact.patreon },
 ];
 
 export function SiteFooter() {

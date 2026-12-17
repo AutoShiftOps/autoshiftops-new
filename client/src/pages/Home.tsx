@@ -4,11 +4,18 @@ import { Hero } from "@/components/Hero";
 import { ProjectsSection } from "@/components/Projects";
 import { AboutSection, ContactSection, CredentialsSection, ResumeSection, WritingSection } from "@/components/Sections";
 import { BackToTop, SiteFooter, SiteNav, StatusBar } from "@/components/site";
-import { usePageTitle } from "@/lib/hooks";
+import { usePageMetadata } from "@/lib/hooks";
 import { staticProfile, staticProjects } from "@/lib/staticPortfolio";
 
 export default function Home() {
-  usePageTitle(brand.seo.title);
+  usePageMetadata({
+    title: brand.seo.title,
+    description: brand.seo.description,
+    canonical: brand.seo.canonicalUrl,
+    image: brand.seo.ogImage,
+    imageAlt: "AutoShiftOps brand mark",
+    type: "website",
+  });
 
   // GitHub Pages serves the same static content on every visit; preserve section deep links.
   useEffect(() => {

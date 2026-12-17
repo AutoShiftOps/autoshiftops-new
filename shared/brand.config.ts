@@ -144,7 +144,7 @@ export const brand = {
       },
       {
         title: "Designing an Alert Decision Layer (with a Working CLI in Python)",
-        href: "https://autoshiftops.com/monitoring/alerting/python/2025/07/26/alert-decision-layer-cli-python.html",
+        href: "https://autoshiftops.com/blog/2025/07/26/alert-decision-layer-cli-python/",
         date: "2025-07-26",
         minutes: 6,
         tag: "SRE",

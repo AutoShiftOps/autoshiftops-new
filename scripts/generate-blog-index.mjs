@@ -32,6 +32,7 @@ const posts = files.map(file => {
   const categories = listField("categories");
   const tags = listField("tags");
   const slug = file.replace(/^\d{4}-\d{2}-\d{2}-/, "").replace(/\.md$/, "");
+  const permalinkSlug = encodeURIComponent(slug.replace(/\s+/g, "-"));
   return {
     title,
     date: date.toISOString(),
@@ -40,7 +41,7 @@ const posts = files.map(file => {
     categories,
     tags,
     summary,
-    href: `/blog/${date.getUTCFullYear()}/${String(date.getUTCMonth() + 1).padStart(2, "0")}/${String(date.getUTCDate()).padStart(2, "0")}/${encodeURIComponent(slug)}/`,
+    href: `/blog/${date.getUTCFullYear()}/${String(date.getUTCMonth() + 1).padStart(2, "0")}/${String(date.getUTCDate()).padStart(2, "0")}/${permalinkSlug}/`,
   };
 }).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 

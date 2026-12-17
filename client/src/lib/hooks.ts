@@ -96,6 +96,80 @@ export function usePageTitle(title: string | null | undefined) {
   }, [title]);
 }
 
+export type PageMetadata = {
+  title: string;
+  description: string;
+  canonical: string | null;
+  image: string;
+  imageAlt: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+};
+
+export function usePageMetadata(metadata: PageMetadata | null | undefined) {
+  const title = metadata?.title;
+  const description = metadata?.description;
+  const canonical = metadata?.canonical;
+  const image = metadata?.image;
+  const imageAlt = metadata?.imageAlt;
+  const type = metadata?.type;
+  const noindex = metadata?.noindex;
+
+  useEffect(() => {
+    if (!title || !description) return;
+    document.title = title;
+
+    const setMeta = (attribute: "name" | "property", key: string, content: string | null | undefined) => {
+      const selector = `meta[${attribute}="${key}"]`;
+      let tag = document.head.querySelector<HTMLMetaElement>(selector);
+      if (!content) {
+        tag?.remove();
+        return;
+      }
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute(attribute, key);
+        document.head.appendChild(tag);
+      }
+      tag.content = content;
+    };
+
+    setMeta("name", "description", description);
+    setMeta("property", "og:type", type ?? "website");
+    setMeta("property", "og:url", canonical);
+    setMeta("property", "og:title", title);
+    setMeta("property", "og:description", description);
+    setMeta("property", "og:site_name", "AutoShiftOps");
+    setMeta("property", "og:image", image);
+    setMeta("property", "og:image:alt", imageAlt ?? title);
+    setMeta("name", "twitter:card", image?.toLowerCase().endsWith(".webp") ? "summary_large_image" : "summary");
+    setMeta("name", "twitter:title", title);
+    setMeta("name", "twitter:description", description);
+    setMeta("name", "twitter:image", image);
+    setMeta("name", "twitter:image:alt", imageAlt ?? title);
+    setMeta("property", "og:image:type", image?.toLowerCase().endsWith(".webp") ? "image/webp" : "image/png");
+
+    const canonicalTag = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      if (canonicalTag) canonicalTag.href = canonical;
+      else {
+        const link = document.createElement("link");
+        link.rel = "canonical";
+        link.href = canonical;
+        document.head.appendChild(link);
+      }
+    } else {
+      canonicalTag?.remove();
+    }
+
+    if (image?.toLowerCase().endsWith(".webp")) {
+      setMeta("property", "og:image:width", null);
+      setMeta("property", "og:image:height", null);
+    }
+    setMeta("name", "robots", noindex ? "noindex, nofollow" : null);
+  }, [title, description, canonical, image, imageAlt, type, noindex]);
+}
+
 export function fileToBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();

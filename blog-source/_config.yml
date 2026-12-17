@@ -1,6 +1,7 @@
 title: AutoShiftOps
 url: "https://autoshiftops.com"
 baseurl: ""
+description: "Practical guides and field notes on DevOps, cloud, AI, incident response, and production operations."
 permalink: /blog/:year/:month/:day/:title/
 markdown: kramdown
 collections:
@@ -16,6 +17,7 @@ defaults:
       render_with_liquid: false
 plugins:
   - jekyll-paginate-v2
+  - jekyll-redirect-from
 pagination:
   enabled: true
   collection: posts

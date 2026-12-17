@@ -42,6 +42,7 @@ jobs:
         run: |
           gem install jekyll --version 4.4.1
           gem install jekyll-paginate-v2
+          gem install jekyll-redirect-from
       - name: Check and test
         run: pnpm check && pnpm test
       - name: Select Pages base path
@@ -69,10 +70,14 @@ jobs:
           cp -a blog-built/blog/. dist/public/blog/
           cp blog-built/assets/blog-archive.js dist/public/assets/blog-archive.js
           cp -a blog-source/assets/images/posts/. dist/public/assets/images/posts/
-      - name: Add SPA fallback for project detail URLs
+          find blog-built -mindepth 2 -type f -name '*.html' ! -path 'blog-built/blog/*' -print0 | while IFS= read -r -d '' redirect_page; do
+            destination="dist/public/${redirect_page#blog-built/}"
+            mkdir -p "$(dirname "$destination")"
+            cp "$redirect_page" "$destination"
+          done
+      - name: Generate static project routes, redirects, sitemap, and robots files
         run: |
-          cp dist/public/index.html dist/public/404.html
-          touch dist/public/.nojekyll
+          pnpm generate:static-seo
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

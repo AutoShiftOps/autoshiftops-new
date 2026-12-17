@@ -272,7 +272,7 @@
       "A/B testing"
     ],
     "summary": "Learn how to implement feature flag management in CI/CD pipelines to enable controlled rollouts, canary releases, and safer deployments in production.",
-    "href": "/blog/2025/06/29/Feature%20Flag%20Management%20in%20Continuous%20Delivery/"
+    "href": "/blog/2025/06/29/Feature-Flag-Management-in-Continuous-Delivery/"
   },
   {
     "title": "📦 Multi-Cloud CI/CD Pipelines: Challenges and Solutions",
@@ -293,7 +293,7 @@
       "hybrid cloud"
     ],
     "summary": "Explore best practices for building CI/CD pipelines across multiple cloud providers, addressing challenges, and implementing robust solutions for hybrid cloud environments.",
-    "href": "/blog/2025/06/28/Multi-Cloud%20CICD%20Pipelines%20Challenges%20and%20Solutions/"
+    "href": "/blog/2025/06/28/Multi-Cloud-CICD-Pipelines-Challenges-and-Solutions/"
   },
   {
     "title": "🔗 Infrastructure as Code Testing Strategies: Terraform & Pulumi",
@@ -314,7 +314,7 @@
       "DevOps automation"
     ],
     "summary": "Learn how to implement robust testing strategies for Infrastructure as Code using Terraform and Pulumi to ensure reliable, secure, and maintainable infrastructure deployments.",
-    "href": "/blog/2025/06/22/Infrastructure%20as%20Code%20Testing%20Strategies/"
+    "href": "/blog/2025/06/22/Infrastructure-as-Code-Testing-Strategies/"
   },
   {
     "title": "🤖 AI-Driven Incident Response in DevOps",
@@ -335,7 +335,7 @@
       "SRE"
     ],
     "summary": "Leverage AI for automated incident response in DevOps pipelines to detect, analyze, and remediate issues faster with actionable insights and predictive analysis.",
-    "href": "/blog/2025/06/21/AI-Driven%20Incident%20Response%20in%20DevOps/"
+    "href": "/blog/2025/06/21/AI-Driven-Incident-Response-in-DevOps/"
   },
   {
     "title": "🛡️ Chaos Engineering in Production: Building Resilient Systems",
@@ -356,7 +356,7 @@
       "SRE"
     ],
     "summary": "Learn how to implement chaos engineering in production systems to build resilient and fault-tolerant architectures using practical workflows, tools, and best practices.",
-    "href": "/blog/2025/06/15/Chaos%20Engineering%20in%20Production/"
+    "href": "/blog/2025/06/15/Chaos-Engineering-in-Production/"
   },
   {
     "title": "🔍 Observability-Driven DevOps: Metrics, Logs & Traces",
@@ -378,7 +378,7 @@
       "SRE"
     ],
     "summary": "Implement observability-driven DevOps pipelines with metrics, logs, and distributed traces to improve reliability, troubleshooting, and performance monitoring.",
-    "href": "/blog/2025/06/14/Observability-Driven%20DevOps/"
+    "href": "/blog/2025/06/14/Observability-Driven-DevOps/"
   },
   {
     "title": "🔹 Blue-Green Deployment Strategies in Kubernetes",
@@ -397,7 +397,7 @@
       "DevOps automation"
     ],
     "summary": "Learn how to implement Blue-Green deployment strategies in Kubernetes, with detailed workflows, architecture diagrams, automation scripts, and real-world use cases.",
-    "href": "/blog/2025/06/08/Blue-Green%20Deployment%20Strategies%20in%20Kubernetes/"
+    "href": "/blog/2025/06/08/Blue-Green-Deployment-Strategies-in-Kubernetes/"
   },
   {
     "title": "🚀 The Future of DevOps: Autonomous Pipelines by 2030",
@@ -417,7 +417,7 @@
       "self-healing"
     ],
     "summary": "Discover how AI-driven autonomous pipelines will reshape DevOps by 2030, including architecture, workflows, predictive automation, self-healing deployments, and real-world implementation examples.",
-    "href": "/blog/2025/06/07/The%20Future%20of%20DevOps%20Autonomous%20Pipelines%20by%202030/"
+    "href": "/blog/2025/06/07/The-Future-of-DevOps-Autonomous-Pipelines-by-2030/"
   },
   {
     "title": "🤖 ChatGPT Integration in DevOps",
@@ -437,7 +437,7 @@
       "CI/CD"
     ],
     "summary": "Leverage ChatGPT for automating DevOps workflows, generating scripts, and improving troubleshooting and documentation.",
-    "href": "/blog/2025/06/01/ChatGPT%20Integration%20in%20DevOps/"
+    "href": "/blog/2025/06/01/ChatGPT-Integration-in-DevOps/"
   },
   {
     "title": "👁️ Observability in DevOps",
@@ -458,7 +458,7 @@
       "monitoring"
     ],
     "summary": "Implement observability in DevOps to monitor metrics, logs, and traces for faster troubleshooting and proactive issue resolution.",
-    "href": "/blog/2025/05/31/Observability%20in%20DevOps/"
+    "href": "/blog/2025/05/31/Observability-in-DevOps/"
   },
   {
     "title": "🌿 GitOps for DevOps Automation",
@@ -478,7 +478,7 @@
       "automation"
     ],
     "summary": "Implement GitOps for fully automated infrastructure and application deployments using Git as the single source of truth.",
-    "href": "/blog/2025/05/25/GitOps%20for%20DevOps%20Automation/"
+    "href": "/blog/2025/05/25/GitOps-for-DevOps-Automation/"
   },
   {
     "title": "💰 Cloud Cost Optimization in DevOps",
@@ -499,7 +499,7 @@
       "GCP"
     ],
     "summary": "Optimize cloud costs in DevOps pipelines using monitoring, automation, and best practices to reduce wastage and improve ROI.",
-    "href": "/blog/2025/05/24/Cloud%20Cost%20Optimization%20in%20DevOps/"
+    "href": "/blog/2025/05/24/Cloud-Cost-Optimization-in-DevOps/"
   },
   {
     "title": "💬 ChatOps for DevOps Teams",
@@ -519,7 +519,7 @@
       "collaboration"
     ],
     "summary": "Use ChatOps to integrate DevOps tools into chat platforms, enabling collaboration, automation, and faster incident response.",
-    "href": "/blog/2025/05/18/ChatOps%20for%20DevOps%20Teams/"
+    "href": "/blog/2025/05/18/ChatOps-for-DevOps-Teams/"
   },
   {
     "title": "🔗 End-to-End DevOps Automation",
@@ -539,7 +539,7 @@
       "pipelines"
     ],
     "summary": "Implement end-to-end DevOps automation covering code, CI/CD, infrastructure, testing, monitoring, and security for seamless delivery.",
-    "href": "/blog/2025/05/17/End-to-End%20DevOps%20Automation/"
+    "href": "/blog/2025/05/17/End-to-End-DevOps-Automation/"
   },
   {
     "title": "🤖 AI-Powered DevOps Insights",
@@ -559,7 +559,7 @@
       "automation"
     ],
     "summary": "Leverage AI-powered DevOps insights to predict failures, optimize pipelines, and automate anomaly detection for smarter operations.",
-    "href": "/blog/2025/05/11/AI-Powered%20DevOps%20Insights/"
+    "href": "/blog/2025/05/11/AI-Powered-DevOps-Insights/"
   },
   {
     "title": "🚀 Progressive Delivery Techniques",
@@ -579,7 +579,7 @@
       "blue-green"
     ],
     "summary": "Implement progressive delivery techniques like canary releases and feature flags to reduce risk and improve deployment quality.",
-    "href": "/blog/2025/05/10/Progressive%20Delivery%20Techniques/"
+    "href": "/blog/2025/05/10/Progressive-Delivery-Techniques/"
   },
   {
     "title": "🔒 Container Security Best Practices",
@@ -599,7 +599,7 @@
       "best practices"
     ],
     "summary": "Secure containers in DevOps pipelines by following best practices, scanning images, and managing vulnerabilities effectively.",
-    "href": "/blog/2025/05/04/Container%20Security%20Best%20Practices/"
+    "href": "/blog/2025/05/04/Container-Security-Best-Practices/"
   },
   {
     "title": "📝 Log Aggregation & Analysis in DevOps",
@@ -619,7 +619,7 @@
       "monitoring"
     ],
     "summary": "Implement log aggregation and analysis to centralize logs, detect anomalies, and improve troubleshooting in DevOps pipelines.",
-    "href": "/blog/2025/05/03/Log%20Aggregation%20%26%20Analysis/"
+    "href": "/blog/2025/05/03/Log-Aggregation-%26-Analysis/"
   },
   {
     "title": "🔐 DevSecOps Integration",
@@ -639,7 +639,7 @@
       "automation"
     ],
     "summary": "Integrate security into DevOps pipelines using DevSecOps practices to detect vulnerabilities early and maintain compliance.",
-    "href": "/blog/2025/04/27/DevSecOps%20Integration/"
+    "href": "/blog/2025/04/27/DevSecOps-Integration/"
   },
   {
     "title": "⚡ CI/CD for Microservices",
@@ -659,7 +659,7 @@
       "pipelines"
     ],
     "summary": "Implement CI/CD pipelines tailored for microservices architectures to ensure fast, reliable, and independent service deployments.",
-    "href": "/blog/2025/04/26/CICD%20for%20Microservices/"
+    "href": "/blog/2025/04/26/CICD-for-Microservices/"
   },
   {
     "title": "⚙️ Kubernetes Operators Explained",
@@ -679,7 +679,7 @@
       "CRD"
     ],
     "summary": "Learn how Kubernetes Operators simplify complex application management by automating operational tasks using Custom Resources.",
-    "href": "/blog/2025/04/20/Kubernetes%20Operators%20Explained/"
+    "href": "/blog/2025/04/20/Kubernetes-Operators-Explained/"
   },
   {
     "title": "💾 Automated Backup & Disaster Recovery",
@@ -699,7 +699,7 @@
       "cloud"
     ],
     "summary": "Implement automated backup and disaster recovery strategies to ensure data safety, business continuity, and operational resilience.",
-    "href": "/blog/2025/04/19/Automated%20Backup%20%26%20Disaster%20Recovery/"
+    "href": "/blog/2025/04/19/Automated-Backup-%26-Disaster-Recovery/"
   },
   {
     "title": "📊 DevOps Metrics & KPIs",
@@ -719,7 +719,7 @@
       "monitoring"
     ],
     "summary": "Track and analyze DevOps metrics and KPIs to improve deployment efficiency, system reliability, and team productivity.",
-    "href": "/blog/2025/04/13/DevOps%20Metrics%20%26%20KPIs/"
+    "href": "/blog/2025/04/13/DevOps-Metrics-%26-KPIs/"
   },
   {
     "title": "🛡️ Site Reliability Engineering (SRE) Practices",
@@ -739,7 +739,7 @@
       "monitoring"
     ],
     "summary": "Implement SRE practices to improve reliability, manage SLAs, and maintain scalable and highly available systems.",
-    "href": "/blog/2025/04/12/Site%20Reliability%20Engineering%20(SRE)%20Practices/"
+    "href": "/blog/2025/04/12/Site-Reliability-Engineering-(SRE)-Practices/"
   },
   {
     "title": "🚨 Incident Management Automation in DevOps",
@@ -759,7 +759,7 @@
       "on-call"
     ],
     "summary": "Automate incident detection, alerting, and response in DevOps pipelines to reduce downtime and improve operational efficiency.",
-    "href": "/blog/2025/04/06/Incident%20Management%20Automation/"
+    "href": "/blog/2025/04/06/Incident-Management-Automation/"
   },
   {
     "title": "🚩 Feature Flags in DevOps",
@@ -779,7 +779,7 @@
       "feature toggles"
     ],
     "summary": "Use feature flags to deploy code safely, control feature rollout, and test in production without downtime.",
-    "href": "/blog/2025/04/05/Feature%20Flags%20in%20DevOps/"
+    "href": "/blog/2025/04/05/Feature-Flags-in-DevOps/"
   },
   {
     "title": "💾 Continuous Database Deployment",
@@ -799,7 +799,7 @@
       "automation"
     ],
     "summary": "Implement continuous database deployment for automated, version-controlled schema and data updates in DevOps pipelines.",
-    "href": "/blog/2025/03/30/Continuous%20Database%20Deployment/"
+    "href": "/blog/2025/03/30/Continuous-Database-Deployment/"
   },
   {
     "title": "📦 Advanced Helm Charts for Kubernetes",
@@ -819,7 +819,7 @@
       "deployment"
     ],
     "summary": "Master advanced Helm charts for Kubernetes to manage complex deployments, templating, and environment-specific configurations.",
-    "href": "/blog/2025/03/29/Advanced%20Helm%20Charts%20for%20Kubernetes/"
+    "href": "/blog/2025/03/29/Advanced-Helm-Charts-for-Kubernetes/"
   },
   {
     "title": "🔍 Observability with OpenTelemetry",
@@ -840,7 +840,7 @@
       "logging"
     ],
     "summary": "Implement observability using OpenTelemetry to collect metrics, traces, and logs for end-to-end monitoring in DevOps pipelines.",
-    "href": "/blog/2025/03/22/Observability%20with%20OpenTelemetry/"
+    "href": "/blog/2025/03/22/Observability-with-OpenTelemetry/"
   },
   {
     "title": "🚦 Advanced Jenkins Pipelines for CI/CD",
@@ -860,7 +860,7 @@
       "automation"
     ],
     "summary": "Build advanced Jenkins pipelines with declarative and scripted approaches to optimize CI/CD workflows for DevOps teams.",
-    "href": "/blog/2025/03/16/Advanced%20Jenkins%20Pipelines/"
+    "href": "/blog/2025/03/16/Advanced-Jenkins-Pipelines/"
   },
   {
     "title": "🛠️ Infrastructure as Code with Terraform",
@@ -880,7 +880,7 @@
       "automation"
     ],
     "summary": "Learn how to manage cloud infrastructure declaratively with Terraform, enabling reproducible, version-controlled, and automated deployments.",
-    "href": "/blog/2025/03/15/Infrastructure%20as%20Code%20(IaC)%20with%20Terraform/"
+    "href": "/blog/2025/03/15/Infrastructure-as-Code-(IaC)-with-Terraform/"
   },
   {
     "title": "💰 DevOps Cost Optimization Strategies",
@@ -900,7 +900,7 @@
       "efficiency"
     ],
     "summary": "Optimize DevOps costs using best practices in resource management, automation, and cloud utilization to maximize ROI.",
-    "href": "/blog/2025/03/09/DevOps%20Cost%20Optimization/"
+    "href": "/blog/2025/03/09/DevOps-Cost-Optimization/"
   },
   {
     "title": "☁️ Multi-Cloud Deployment Best Practices",
@@ -920,7 +920,7 @@
       "Kubernetes"
     ],
     "summary": "Deploy applications across multiple cloud providers with best practices for reliability, scalability, and cost optimization.",
-    "href": "/blog/2025/03/08/Multi-Cloud%20Deployment%20Best%20Practices/"
+    "href": "/blog/2025/03/08/Multi-Cloud-Deployment-Best-Practices/"
   },
   {
     "title": "☁️ Serverless CI/CD Pipelines",
@@ -940,7 +940,7 @@
       "AWS Lambda"
     ],
     "summary": "Learn how to build serverless CI/CD pipelines for faster, scalable, and cost-efficient application delivery.",
-    "href": "/blog/2025/03/02/Serverless%20CICD%20Pipelines/"
+    "href": "/blog/2025/03/02/Serverless-CICD-Pipelines/"
   },
   {
     "title": "💥 Chaos Engineering in DevOps",
@@ -960,7 +960,7 @@
       "reliability"
     ],
     "summary": "Implement Chaos Engineering practices to test system resilience and improve reliability in DevOps environments.",
-    "href": "/blog/2025/03/01/Chaos%20Engineering%20in%20DevOps/"
+    "href": "/blog/2025/03/01/Chaos-Engineering-in-DevOps/"
   },
   {
     "title": "📈 Auto-Scaling Strategies in DevOps",
@@ -980,7 +980,7 @@
       "performance"
     ],
     "summary": "Implement auto-scaling strategies in cloud and container environments to handle traffic spikes and optimize resource usage.",
-    "href": "/blog/2025/02/23/Auto-Scaling%20Strategies/"
+    "href": "/blog/2025/02/23/Auto-Scaling-Strategies/"
   },
   {
     "title": "🌿 GitOps for Modern DevOps",
@@ -1000,7 +1000,7 @@
       "automation"
     ],
     "summary": "Implement GitOps to manage infrastructure and applications declaratively through Git, ensuring consistency, traceability, and automation.",
-    "href": "/blog/2025/02/22/GitOps%20for%20Modern%20DevOps/"
+    "href": "/blog/2025/02/22/GitOps-for-Modern-DevOps/"
   },
   {
     "title": "🦊 Canary Deployment for Progressive Releases",
@@ -1019,7 +1019,7 @@
       "progressive rollout"
     ],
     "summary": "Learn how Canary Deployment enables gradual release of new versions to minimize risk and monitor performance in production.",
-    "href": "/blog/2025/02/16/Canary%20Deployment%20for%20Progressive%20Releases/"
+    "href": "/blog/2025/02/16/Canary-Deployment-for-Progressive-Releases/"
   },
   {
     "title": "🔵🔴 Blue-Green Deployment in Production",
@@ -1038,7 +1038,7 @@
       "DevOps"
     ],
     "summary": "Implement Blue-Green Deployment strategies for zero-downtime updates and safer production releases.",
-    "href": "/blog/2025/02/15/Blue-Green%20Deployment%20in%20Production/"
+    "href": "/blog/2025/02/15/Blue-Green-Deployment-in-Production/"
   },
   {
     "title": "📚 Log Aggregation and Analysis with ELK Stack",
@@ -1057,7 +1057,7 @@
       "observability"
     ],
     "summary": "Learn how to implement centralized log aggregation and analysis using the ELK stack (Elasticsearch, Logstash, Kibana) to monitor and troubleshoot applications efficiently.",
-    "href": "/blog/2025/02/09/Log%20Aggregation%20and%20Analysis%20with%20ELK%20Stack/"
+    "href": "/blog/2025/02/09/Log-Aggregation-and-Analysis-with-ELK-Stack/"
   },
   {
     "title": "🛡️ Continuous Security in DevOps (DevSecOps)",
@@ -1077,7 +1077,7 @@
       "vulnerability scanning"
     ],
     "summary": "Learn how to integrate continuous security practices into DevOps pipelines using DevSecOps principles for safer deployments.",
-    "href": "/blog/2025/02/08/Continuous%20Security%20in%20DevOps%20(DevSecOps)/"
+    "href": "/blog/2025/02/08/Continuous-Security-in-DevOps-(DevSecOps)/"
   },
   {
     "title": "🤖 AI-Driven Observability for DevOps",
