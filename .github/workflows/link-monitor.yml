@@ -1,0 +1,41 @@
+name: Monitor site links
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Build and deploy portfolio to GitHub Pages"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-link-monitor
+  cancel-in-progress: false
+
+jobs:
+  check-links:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check live site links and HTTP status codes
+        env:
+          SITE_URL: https://autoshiftops.com
+        run: node scripts/check-live-links.mjs
+      - name: Save link report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-monitor-report-${{ github.run_id }}
+          path: link-monitor-report.json
+          if-no-files-found: ignore
+          retention-days: 14
